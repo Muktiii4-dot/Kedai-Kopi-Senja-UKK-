@@ -13,6 +13,10 @@ return new class extends Migration
     {
         Schema::create('recipes', function (Blueprint $table) {
             $table->id();
+            $table->foreignId('id_menu')->constrained('menus')->onDelete('cascade');
+            $table->foreignId('id_bahan')->constrained('ingredients')->onDelete('cascade');
+            $table->decimal('jumlah_bahan', 8,2);
+            $table->string('nama_resep');
             $table->timestamps();
         });
     }

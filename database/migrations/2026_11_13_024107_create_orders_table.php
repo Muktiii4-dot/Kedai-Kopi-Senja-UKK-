@@ -13,6 +13,16 @@ return new class extends Migration
     {
         Schema::create('orders', function (Blueprint $table) {
             $table->id();
+            $table->foreignId('id_pelanggan')->constrained('users')->onDelete('cascade');
+            $table->foreignId('id_kasir')->constrained('users')->onDelete('cascade');
+            $table->string('nomer_order')->unique();
+            $table->integer('nomor_meja');
+            $table->string('metode_pembayaran');
+            $table->enum('status', ['Baru', 'Diproses', 'Selesai', 'Dibatalkan'])->default('Baru');
+            $table->decimal('subtotal', 8,2);
+            $table->decimal('service_charge', 8,2)->default(0);
+            $table->decimal('pajak', 8,2)->default(0);
+            $table->decimal('total', 8,2);
             $table->timestamps();
         });
     }

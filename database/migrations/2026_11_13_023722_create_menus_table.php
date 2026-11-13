@@ -13,6 +13,12 @@ return new class extends Migration
     {
         Schema::create('menus', function (Blueprint $table) {
             $table->id();
+            $table->foreignId('id_kategori')->constrained('categories')->onDelete('cascade');
+            $table->string('nama_menu');
+            $table->string('slug')->unique();
+            $table->text('deskripsi');
+            $table->decimal('harga', 8,2);
+            $table->boolean('tersedia')->default(true);
             $table->timestamps();
         });
     }

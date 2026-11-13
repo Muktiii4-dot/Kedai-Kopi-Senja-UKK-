@@ -13,6 +13,10 @@ return new class extends Migration
     {
         Schema::create('purchases', function (Blueprint $table) {
             $table->id();
+            $table->foreignId('id_manager')->constrained('users')->onDelete('cascade');
+            $table->date('tanggal_pembelian');
+            $table->decimal('total-pembelian', 8,2);
+            $table->text('catatan')->nullable();
             $table->timestamps();
         });
     }

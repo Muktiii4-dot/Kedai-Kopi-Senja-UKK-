@@ -13,6 +13,12 @@ return new class extends Migration
     {
         Schema::create('ingredients', function (Blueprint $table) {
             $table->id();
+            $table->string('nama_bahan');
+            $table->string('satuan_dasar');
+            $table->decimal('stok', 8,2)->default(0);
+            $table->decimal('stok_minimum', 8,2)->default(0);
+            $table->decimal('harga_satuan', 8,2);
+            $table->date('harga_supplier_terakhir_update')->nullable();
             $table->timestamps();
         });
     }
