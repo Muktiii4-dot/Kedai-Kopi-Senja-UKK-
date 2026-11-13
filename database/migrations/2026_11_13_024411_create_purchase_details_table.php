@@ -14,9 +14,9 @@ return new class extends Migration
         Schema::create('purchase_details', function (Blueprint $table) {
             $table->id();
             $table->foreignId('id_pembelian')->constrained('purchases')->onDelete('cascade');
-            $table->foreignId('id_bahan')-.constrained('ingredients')->onDelete('cascade');
+            $table->foreignId('id_bahan')->constrained('ingredients')->onDelete('cascade');
             $table->string('jumlah');
-            $table->('subtotal', 8,2);
+            $table->decimal('subtotal', 8,2);
             $table->timestamps();
         });
     }
