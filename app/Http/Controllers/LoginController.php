@@ -18,17 +18,34 @@ class LoginController extends Controller
         $request->validate([
             'email' => 'required|email',
             'password' => 'required',
+            'tipe_login' => 'required|in:kasir,manager',
         ]);
 
         if (Auth::attempt([
             'email' => $request->email,
             'password' => $request->password,
+            'role' => $request->tipe_login,
         ])){
-            return redirect()->intended('/beranda');
+            $request->session()->regenerate();
+
+            if ($request->tipe_login === 'kasir') {
+                return redirect('kasir/dashboard');
+            }
+            return redirect('manager/dashboard');
         }
 
         return back()->withErrors([
-            'email' => 'Email atau Password salah! Silahkan coba lagi.'
-        ]);
+            'email' => 'Email atau Password salah! Silahkan coba lagi.',
+        ])->onlyInput('email');
+    }
+
+    public function showKasirLoginForm()
+    {
+        return view('auth.login-kasir');
+    }
+
+    public function showManagerLoginForm()
+    {
+        return view('auth.login-manager');
     }
 }

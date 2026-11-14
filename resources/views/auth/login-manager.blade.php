@@ -16,7 +16,7 @@
         >
             <div class="flex flex-col items-center text-center">
                 <div class="flex h-16 w-16 items-center justify-center rounded-xl border border-[#6E402E]/30 bg-[#F8F3ED]/50">
-                    <span class="text-sm font-medium text-[#6E402E]">Logo</span>
+                    <img src="{{ asset('images/logo.png') }}" alt="logo" class="h-20 w-auto object-contain">
                 </div>
 
                 <h2 class="mt-3 text-base font-semibold text-[#4B3025]">Kedai Kopi Senja</h2>
@@ -32,6 +32,7 @@
 
                 <form action="{{ route('login.manager') }}" method="POST" class="space-y-5">
                     @csrf
+                    <input type="hidden" name="tipe_login" value="manager">
                     <div>
                         <label class="mb-2 block text-sm font-semibold  text-[#4B3025]">Email</label>
                         <input type="email" name="email" id="email" placeholder="Masukkan Email" required class="h-11 w-full rounded-lg border border-[#CBB4A3]

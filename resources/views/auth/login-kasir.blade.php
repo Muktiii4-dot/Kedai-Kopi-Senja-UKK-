@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta http-equiv="X-UA-Compatible" content="ie=edge">
-    <title>Login-Manager | Kopi Senja</title>
+    <title>Login-Kasir | Kopi Senja</title>
 
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
@@ -16,7 +16,7 @@
         >
             <div class="flex flex-col items-center text-center">
                 <div class="flex h-16 w-16 items-center justify-center rounded-xl border border-[#6E402E]/30 bg-[#F8F3ED]/50">
-                    <span class="text-sm font-medium text-[#6E402E]">Logo</span>
+                    <img src="{{ asset('images/logo.png') }}" alt="logo" class="h-20 w-auto object-contain">
                 </div>
 
                 <h2 class="mt-3 text-base font-semibold text-[#4B3025]">Kedai Kopi Senja</h2>
@@ -26,25 +26,27 @@
         <section class="flex flex-1 items-center justify-center px-6 py-12 md:px-12">
             <div class="w-full max-w-[420px]">
                 <div class="mb-7">
-                    <h1 class="text-2xl font-bold tracking-tight text-[#6E402E]">Login Manager</h1>
-                    <p class="mt-1 text-sm text-[#806E62]">Masuk untuk memantau operasional toko</p>
+                    <h1 class="text-2xl font-bold tracking-tight text-[#6E402E]">Login Kasir</h1>
+                    <p class="mt-1 text-sm text-[#806E62]">Masuk untuk mengelola pesanan</p>
                 </div>
 
-                <form action="{{ route('login.manager') }}" method="POST" class="space-y-5">
+                <form action="{{ route('login.kasir') }}" method="POST" class="space-y-5">
                     @csrf
+                    <input type="hidden" name="tipe_login" value="kasir">
                     <div>
                         <label class="mb-2 block text-sm font-semibold  text-[#4B3025]">Email</label>
                         <input type="email" name="email" id="email" placeholder="Masukkan Email" required class="h-11 w-full rounded-lg border border-[#CBB4A3]
                         bg-white px-3 text-sm  text-[#4B3025] outline-none transition placeholder:text-[#A99A90] focus:border-[#6E402E] focus:ring-2 focus:ring-[#6E402E]/15">
+
+                        @error('email') <div class="text-danger">{{ $message }}</div> @enderror
                     </div>
 
                     <div>
                         <label class="mb-2 block text-sm font-semibold  text-[#4B3025]">Password</label>
                         <input type="password" name="password" id="password" placeholder="Masukkan Password" required class="h-11 w-full rounded-lg border border-[#CBB4A3]
                         bg-white px-3 text-sm  text-[#4B3025] outline-none transition placeholder:text-[#A99A90] focus:border-[#6E402E] focus:ring-2 focus:ring-[#6E402E]/15">
-                        @error('password')
-                            <div class="text-danger">{{ $message }}</div>
-                        @enderror
+
+                        @error('password') <div class="text-danger">{{ $message }}</div> @enderror
                     </div>
 
                     <button type="submit" class="h-11 w-full rounded-lg bg-[#6E402E] text-sm font-semibold text-white transition hover:bg-[#593323] focus:outline-none focus:ring-2 focus:ring-[#6E402E]/30 focus:ring-offset-2 active:scale-[0.99]">
