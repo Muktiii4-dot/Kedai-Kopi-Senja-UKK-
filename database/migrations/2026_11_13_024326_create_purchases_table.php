@@ -15,7 +15,7 @@ return new class extends Migration
             $table->id();
             $table->foreignId('id_manager')->constrained('users')->onDelete('cascade');
             $table->date('tanggal_pembelian');
-            $table->decimal('total-pembelian', 8,2);
+            $table->decimal('total_pembelian', 8,2);
             $table->text('catatan')->nullable();
             $table->timestamps();
         });
