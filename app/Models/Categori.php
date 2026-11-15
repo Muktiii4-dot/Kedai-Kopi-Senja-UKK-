@@ -14,4 +14,6 @@ class Categori extends Model
     protected $fillable = [
         'nama_kategori',
     ];
+
+    protected $table = 'categories';
 }

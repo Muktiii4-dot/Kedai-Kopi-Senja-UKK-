@@ -2,6 +2,8 @@
 
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\LoginController;
+use App\Models\Menu;
+use App\Models\Categori;
 
 Route::get('/', function () {
     return view('welcome');
@@ -15,11 +17,11 @@ Route::post('/login/manager', [LoginController::class, 'loginManager'])->name('l
 
 Route::post('/login/proses', [LoginController::class, 'prosesLogin'])->name('login.proses');
 
-Route::middleware(['auth'])->group(function () {
-    Route::get('kasir/dashboard', function () {
-        return view('kasir.dashboard-kasir');
-    });
-});
+Route::get('/kasir/input-pesanan', function () {
+    $menus = Menu::all();
+    $categories = Categori::all();
+    return view ('kasir.input-pesanan', compact('menus', 'categories'));
+})->name('kasir.input-pesanan');
 
 Route::middleware(['auth'])->group(function () {
     Route::get('manager/dashboard', function () {
