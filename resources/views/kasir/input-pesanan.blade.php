@@ -10,10 +10,8 @@
 <body>
     <div x-data="posApp({{ Js::from($menus) }})" class="flex h-screen w-full overflow-hidden">
 
-    <!-- 1. SIDEBAR KIRI -->
     <aside class="w-64 shrink-0 bg-[#F3E9E1] border-r border-wood/70 rounded-r-2xl flex flex-col justify-between z-10">
         <div>
-            <!-- Header Logo -->
             <div class="p-5 border-b border-wood/60 flex items-center gap-3">
                 <div class="w-10 h-10 rounded-lg bg-wood/50 border border-earthy/20 flex items-center justify-center shrink-0">
                     <img src="" alt="">
@@ -21,7 +19,6 @@
                 <span class="font-semibold text-base tracking-tight text-earthy">Kedai Kopi Senja</span>
             </div>
 
-            <!-- Navigasi Menu -->
             <nav class="p-3 space-y-1.5 mt-1">
                 <a href="{{ route('kasir.input-pesanan') }}"
                     class="flex items-center gap-3 px-3.5 py-2.5 rounded-lg bg-earthy text-ivory font-medium text-sm shadow-xs">
@@ -45,7 +42,6 @@
             </nav>
         </div>
 
-        <!-- Profil Kasir & Logout -->
         <div class="p-4 border-t border-wood/60 flex items-center justify-between gap-2">
             <div class="flex items-center gap-2.5 min-w-0">
                 <div class="w-9 h-9 rounded-full bg-ivory border border-wood flex items-center justify-center shrink-0 text-xs font-bold text-earthy">
@@ -68,7 +64,6 @@
         </div>
     </aside>
 
-    <!-- 2. AREA TENGAH (LIST MENU) -->
     <main class="flex-1 flex flex-col bg-ivory overflow-hidden px-7 py-6">
         <!-- Header & Search Bar -->
         <div class="flex items-center justify-between gap-4 mb-4">
@@ -79,7 +74,6 @@
             </div>
         </div>
 
-        <!-- Filter Kategori Pills -->
         <div class="flex items-center gap-2.5 mb-5 flex-wrap">
             @foreach($categories as $category)
                 <button type="button"
@@ -93,13 +87,11 @@
             @endforeach
         </div>
 
-        <!-- Grid Kartu Menu (4 Kolom) -->
         <div class="flex-1 overflow-y-auto pr-1">
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
                 <template x-for="item in filteredMenus" :key="item.id">
                     <div class="bg-white/75 border border-wood rounded-xl p-3 flex flex-col justify-between hover:border-earthy/60 transition">
                         <div>
-                            <!-- Placeholder Gambar -->
                             <div class="w-full aspect-4/3 rounded-lg bg-wood/35 border border-wood/50 flex items-center justify-center mb-3 overflow-hidden">
                                 <template x-if="item.image">
                                     <img :src="item.image" :alt="item.name" class="w-full h-full object-cover">
@@ -124,12 +116,10 @@
         </div>
     </main>
 
-    <!-- 3. PANEL KANAN (MENCATAT PESANAN) -->
     <aside class="w-85 shrink-0 bg-[#FBF8F5] border-l border-wood/70 flex flex-col justify-between">
         <div class="p-5 flex-1 flex flex-col overflow-hidden">
             <h2 class="text-base font-bold text-earthy mb-3.5">Mencatat Pesanan</h2>
 
-            <!-- Input No. Meja & Nama Pelanggan -->
             <div class="grid grid-cols-2 gap-2.5 mb-4">
                 <input type="text" x-model="tableNumber" placeholder="No. meja"
                         class="w-full px-3 py-2 text-xs bg-white border border-wood rounded-lg text-earthy placeholder:text-earthy/45 focus:outline-none focus:border-earthy">
@@ -137,7 +127,6 @@
                         class="w-full px-3 py-2 text-xs bg-white border border-wood rounded-lg text-earthy placeholder:text-earthy/45 focus:outline-none focus:border-earthy">
             </div>
 
-            <!-- Daftar Item Pesanan -->
             <div class="flex-1 overflow-y-auto divide-y divide-dashed divide-wood">
                 <template x-if="cart.length === 0">
                     <div class="py-12 text-center text-xs text-earthy/50">
@@ -155,7 +144,6 @@
                             </div>
                         </div>
 
-                        <!-- Kontrol Kuantitas (- qty +) -->
                         <div class="flex items-center gap-1.5 shrink-0">
                             <button type="button" @click="updateQty(item.id, -1)"
                                     class="w-6 h-6 rounded border border-wood bg-ivory hover:bg-wood/40 text-earthy text-xs font-bold flex items-center justify-center cursor-pointer">
@@ -172,7 +160,6 @@
             </div>
         </div>
 
-        <!-- Ringkasan Pembayaran & Tombol Aksi -->
         <div class="p-5 bg-[#F3E9E1]/60 border-t border-wood/70">
             <div class="space-y-1.5 text-xs mb-4">
                 <div class="flex justify-between text-earthy/80">

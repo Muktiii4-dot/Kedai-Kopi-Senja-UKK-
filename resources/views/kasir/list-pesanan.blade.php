@@ -10,10 +10,8 @@
 <body>
     <div x-data="posApp({{ Js::from($menus) }})" class="flex h-screen w-full overflow-hidden">
 
-    <!-- 1. SIDEBAR KIRI -->
     <aside class="w-64 shrink-0 bg-[#F3E9E1] border-r border-wood/70 rounded-r-2xl flex flex-col justify-between z-10">
         <div>
-            <!-- Header Logo -->
             <div class="p-5 border-b border-wood/60 flex items-center gap-3">
                 <div class="w-10 h-10 rounded-lg bg-wood/50 border border-earthy/20 flex items-center justify-center shrink-0">
                     <img src="" alt="">
@@ -21,7 +19,6 @@
                 <span class="font-semibold text-base tracking-tight text-earthy">Kedai Kopi Senja</span>
             </div>
 
-            <!-- Navigasi Menu -->
             <nav class="p-3 space-y-1.5 mt-1">
                 <a href="{{ route('kasir.input-pesanan') }}"
                     class="flex items-center gap-3 px-3.5 py-2.5 rounded-lg bg-earthy text-ivory font-medium text-sm shadow-xs">
@@ -45,7 +42,6 @@
             </nav>
         </div>
 
-        <!-- Profil Kasir & Logout -->
         <div class="p-4 border-t border-wood/60 flex items-center justify-between gap-2">
             <div class="flex items-center gap-2.5 min-w-0">
                 <div class="w-9 h-9 rounded-full bg-ivory border border-wood flex items-center justify-center shrink-0 text-xs font-bold text-earthy">
@@ -72,7 +68,7 @@
         <div>
             <h1 class="text-2xl font-bold tracking-tight text-earthy">List Pesanan</h1>
             <div class="relative w-full sm:w-72 lg:w-80">
-                <input type="text" x-model="search" placeholder="Cari menu"
+                <input type="text" x-model="search" placeholder="Cari Pesanan..."
                     class="w-full px-3.5 py-2 text-sm bg-white/80 border border-wood rounded-lg text-earthy placeholder:text-earthy/45 focus:outline-none focus:border-earthy">
             </div>
         </div>
