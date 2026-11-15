@@ -39,6 +39,10 @@
                     class="flex items-center gap-3 px-3.5 py-2.5 rounded-lg text-earthy/80 hover:bg-wood/40 hover:text-earthy font-medium text-sm transition">
                     <span>Kelola Resep</span>
                 </a>
+                <a href="#"
+                    class="flex items-center gap-3 px-3.5 py-2.5 rounded-lg text-earthy/80 hover:bg-wood/40 hover:text-earthy font-medium text-sm transition">
+                    <span>Pengaturan</span>
+                </a>
             </nav>
         </div>
 
@@ -172,7 +176,7 @@
                             </tr>
                         </thead>
                         <tbody>
-                            
+
                         </tbody>
                     </table>
                 </div>
