@@ -50,5 +50,23 @@ Route::get('/laporan/manager', function () {
     return view('manager.laporan');
 })->middleware('auth')->name('manager.laporan');
 
+
+// route fitur kasir //
+Route::get('/input-pesanan/kasir', function () {
+    return view('kasir.input-pesanan');
+})->middleware('auth')->name('kasir.input-pesanan');
+
+Route::get('/list-pesanan/kasir', function () {
+    return view('kasir.list-pesanan');
+})->middleware('auth')->name('kasir.list-pesanan');
+
+Route::get('/reset-password/kasir', function () {
+    return view('kasir.reset-password');
+})->middleware('auth')->name('kasir.reset-password');
+
+Route::get('/pengaturan/kasir', function () {
+    return view('kasir.pengaturan');
+})->middleware('auth')->name('kasir.pengaturan');
+
 Route::post('/logout', [userController::class, 'logout'])
     ->name('logout');
