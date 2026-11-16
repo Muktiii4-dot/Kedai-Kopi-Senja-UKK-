@@ -20,7 +20,7 @@
             </div>
 
             <nav class="p-3 space-y-1.5 mt-1">
-                <a href="#"
+                <a href="{{ route('manager.laporan') }}"
                     class="flex items-center gap-3 px-3.5 py-2.5 rounded-lg bg-earthy text-ivory font-medium text-sm shadow-xs">
                     <span>Laporan</span>
                 </a>
@@ -35,11 +35,11 @@
                     <span>Kelola Menu</span>
                 </a>
 
-                <a href="#"
+                <a href="{{ route('manager.kelola-resep') }}"
                     class="flex items-center gap-3 px-3.5 py-2.5 rounded-lg text-earthy/80 hover:bg-wood/40 hover:text-earthy font-medium text-sm transition">
                     <span>Kelola Resep</span>
                 </a>
-                <a href="#"
+                <a href="{{ route('manager.pengaturan') }}"
                     class="flex items-center gap-3 px-3.5 py-2.5 rounded-lg text-earthy/80 hover:bg-wood/40 hover:text-earthy font-medium text-sm transition">
                     <span>Pengaturan</span>
                 </a>
@@ -68,7 +68,7 @@
         </div>
     </aside>
 
-    <main class="ml-[230px] flex min-h-screen min-w-0 flex-1 flex-col p-5 sm:p-7 lg:p-8">
+    <main class="flex min-h-screen min-w-0 flex-1 flex-col p-5 sm:p-7 lg:p-8">
         <header class="mb-5 flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
             <div>
                 <h1 class="text-xl font-bold tracking-tight">Kelola Bahan</h1>
@@ -87,16 +87,6 @@
         </header>
 
         <section class="mb-5 grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-4">
-            <div class="rounded-xl border border-[#DEBBA5]/80 bg-white/75 p-4">
-                <p class="text-[10px] font-medium text-[#6E402E]/60">Total Jenis Bahan</p>
-
-                <div class="mt-2 flex items-center justify-between">
-                    <div>
-                        <p class="mt-0.5 text-[9px] text-[#6E402E]/50">Terdaftar</p>
-                    </div>
-                </div>
-            </div>
-
             <div class="rounded-xl border border-[#DEBBA5]/80 bg-white/75 p-4">
                 <p class="text-[10px] font-medium text-[#6E402E]/60">Total Jenis Bahan</p>
 

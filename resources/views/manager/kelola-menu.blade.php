@@ -20,12 +20,12 @@
             </div>
 
             <nav class="p-3 space-y-1.5 mt-1">
-                <a href="#"
+                <a href="{{ route('manager.laporan') }}"
                     class="flex items-center gap-3 px-3.5 py-2.5 rounded-lg bg-earthy text-ivory font-medium text-sm shadow-xs">
                     <span>Laporan</span>
                 </a>
 
-                <a href="#"
+                <a href="{{ route('manager.kelola-bahan') }}"
                     class="flex items-center gap-3 px-3.5 py-2.5 rounded-lg text-earthy/80 hover:bg-wood/40 hover:text-earthy font-medium text-sm transition">
                     <span>Kelola Bahan</span>
                 </a>
@@ -35,11 +35,11 @@
                     <span>Kelola Menu</span>
                 </a>
 
-                <a href="#"
+                <a href="{{ route('manager.kelola-resep') }}"
                     class="flex items-center gap-3 px-3.5 py-2.5 rounded-lg text-earthy/80 hover:bg-wood/40 hover:text-earthy font-medium text-sm transition">
                     <span>Kelola Resep</span>
                 </a>
-                <a href="#"
+                <a href="{{ route('manager.pengaturan') }}"
                     class="flex items-center gap-3 px-3.5 py-2.5 rounded-lg text-earthy/80 hover:bg-wood/40 hover:text-earthy font-medium text-sm transition">
                     <span>Pengaturan</span>
                 </a>

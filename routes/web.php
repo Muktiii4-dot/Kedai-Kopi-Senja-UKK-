@@ -17,6 +17,7 @@ Route::get('/login/manager', [UserController::class, 'showManagerLoginForm'])
 Route::post('/login/manager', [UserController::class, 'login'])
     ->name('login.manager.submit');
 
+// route fitur manager //
 Route::get('/kelola-bahan/manager', function () {
     return view('manager.kelola-bahan');
 })->middleware('auth')->name('manager.kelola-bahan');
@@ -32,6 +33,22 @@ Route::get('/kelola-menu/manager', function () {
 Route::get('/manager/tambah-menu', function () {
     return view('manager.tambah-menu');
 })->name('manager.tambah-menu');
+
+Route::get('/kelola-resep/manager', function () {
+    return view('manager.kelola-resep');
+})->middleware('auth')->name('manager.kelola-resep');
+
+Route::get('/manager/tambah-resep', function () {
+    return view('manager.tambah-resep');
+})->name('manager.tambah-resep');
+
+Route::get('/pengaturan/manager', function () {
+    return view('manager.pengaturan');
+})->middleware('auth')->name('manager.pengaturan');
+
+Route::get('/laporan/manager', function () {
+    return view('manager.laporan');
+})->middleware('auth')->name('manager.laporan');
 
 Route::post('/logout', [userController::class, 'logout'])
     ->name('logout');
