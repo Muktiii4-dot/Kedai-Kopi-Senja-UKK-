@@ -30,7 +30,7 @@
                     <span>Kelola Bahan</span>
                 </a>
 
-                <a href="#"
+                <a href="{{ route('manager.kelola-menu') }}"
                     class="flex items-center gap-3 px-3.5 py-2.5 rounded-lg text-earthy/80 hover:bg-wood/40 hover:text-earthy font-medium text-sm transition">
                     <span>Kelola Menu</span>
                 </a>
@@ -80,7 +80,8 @@
                 </button>
 
                 <a href="{{ route('manager.tambah-bahan') }}" class="flex item-center gap-2 rounded-lg border border-[#6E402E]/25 bg-white px-3.5 py-2.5 text-[10px] font-semibold text-[#6E402E] transition hover:bg-[#DEBBA5]/30">
-                    + Tambah Bahan
+                    <span class="text-lg leading-none">+</span>
+                    Tambah Bahan
                 </a>
             </div>
         </header>

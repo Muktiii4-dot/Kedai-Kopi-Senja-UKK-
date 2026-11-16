@@ -30,7 +30,7 @@
                     <span>Kelola Bahan</span>
                 </a>
 
-                <a href="#"
+                <a href="{{ route('manager.kelola-menu') }}"
                     class="flex items-center gap-3 px-3.5 py-2.5 rounded-lg text-earthy/80 hover:bg-wood/40 hover:text-earthy font-medium text-sm transition">
                     <span>Kelola Menu</span>
                 </a>
@@ -68,65 +68,113 @@
         </div>
     </aside>
 
-    <main class="ml-[230px] flex min-h-screen min-w-0 flex-1 flex-col">
-        <header class="flex h-[72px] items-center justify-between border-b border-[#DEBBA5]/60 bg-white/60 px-6 sm:px-8">
-                <h1 class="text-lg font-bold">Kelola Menu</h1>
-        </header>
+    <main class="flex min-w-0 flex-1 flex-col">
 
-        <section class="mb-4 space-y-3">
-            <div class="mx-w-sm">
-                <label for="pencarianMenu" class="mb-1.5 block text-[10px] font-semibold">Cari Menu</label>
-                <div class="relative">
-                    <input type="text" id="pencarianMenu" placeholder="Cari Menu..." class="w-full rounded-lg border border-[#DEBBA5] bg-white py-2.5 pl-9 pr-3 text-[10px} outline-none transition placeholder:text-[#6E402E]/40 focus:border-[#6E402E]">
+            <header class="flex h-16 shrink-0 items-center justify-between border-b border-[#DEBBA5]/50 bg-white px-6 lg:px-8">
+                <h2 class="text-lg font-bold text-[#6E402E]">
+                    Kelola Menu
+                </h2>
+            </header>
+
+            <section class="flex-1 p-6 lg:p-8">
+
+                <div class="mb-6">
+                    <h1 class="text-xl font-bold text-[#6E402E]">
+                        Kelola Menu
+                    </h1>
+                    <p class="mt-1 text-sm text-[#8B7770]">
+                        Cari, filter, dan kelola menu yang tersedia di kedai.
+                    </p>
                 </div>
 
-                <button type="button" onclick="" class="inline-flex items-center justify-center gap-2 self-start rounded-lg bg-[#6E402E] px-4 py-2.5 text-[10px] font-semibold text-white shadow-sm transition hover:bg-[#593323] sm:self-auto">
-                    + Tambah Menu
-                </button>
-            </div>
+                <div class="mb-5 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+                    <div class="w-full sm:max-w-md">
+                        <label for="searchMenu" class="mb-2 block text-sm font-semibold text-[#6E402E]">
+                            Cari menu
+                        </label>
 
-            <div class="flex flex-wrap items-center gap-2">
-                <label for="filterKategori" class="text-[10px] font-semibold">Kategori</label>
-                <select id="filterKategori" class="min-w-[125px] rounded-lg border border-[#DEBBA5] bg-white px-3 py-2 text-[10px] outline-none focus:border-[#6E402E]">
-                    <option value="semua">Semua Kategori</option>
-                    <option value="kopi">Kopi</option>
-                    <option value="nonkopi">Non Kopi</option>
-                    <option value="makanan">Makanan</option>
-                </select>
+                        <input
+                            type="text"
+                            id="searchMenu"
+                            placeholder="Nama menu..."
+                            class="w-full rounded-lg border border-[#DEBBA5] bg-white px-4 py-2.5 text-sm text-[#6E402E] outline-none transition placeholder:text-[#A58F84] focus:border-[#6E402E] focus:ring-2 focus:ring-[#6E402E]/10"
+                        >
+                    </div>
 
-                <label for="filterKategori" class="text-[10px] font-semibold">Status</label>
-                <select id="filterKategori" class="min-w-[125px] rounded-lg border border-[#DEBBA5] bg-white px-3 py-2 text-[10px] outline-none focus:border-[#6E402E]">
-                    <option value="semua">Semua Status</option>
-                    <option value="aktif">Aktif</option>
-                    <option value="nonaktif">Nonaktif</option>
-                </select>
-            </div>
-        </section>
-
-        <section class="overflow-hidden rounded-xl border border-[#DEBBA5]/80 bg-white/80">
-            <div class="overflow-x-auto">
-                <table class="w-full min-w-[800px] text-left">
-                    <thead class="bg-[#6E402E]/10">
-                        <tr class="text-[10px] font-bold text-[#6E402E]">
-                            <th class="px-4 py-3">Nama Menu</th>
-                            <th class="px-4 py-3">Kategori</th>
-                            <th class="px-4 py-3">Harga Jual</th>
-                            <th class="px-4 py-3">status</th>
-                            <th class="px-4 py-3">Resep</th>
-                            <th class="px-4 py-3">Aksi</th>
-                        </tr>
-                    </thead>
-                    <tbody id="tabelMenu" class="divide-y divide-[#DEBBA5]/50 text-[10px]">
-
-                    </tbody>
-                </table>
-
-                <div id="emptyState" class="hidden px-4 py-12 text-center">
-                    
+                    <a href="{{ route('manager.tambah-menu') }}" class="inline-flex items-center justify-center gap-2 rounded-lg bg-[#6E402E] px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-[#593323]">
+                        <span class="text-lg leading-none">+</span>
+                        Tambah Menu
+                    </a>
                 </div>
-            </div>
-        </section>
-    </main>
+
+                <div class="mb-5 flex flex-col gap-4 sm:flex-row sm:items-center">
+                    <div class="flex flex-wrap items-center gap-2">
+                        <label for="filterKategori" class="text-sm font-semibold text-[#6E402E]">
+                            Kategori
+                        </label>
+
+                        <select
+                            id="filterKategori"
+                            class="min-w-36 rounded-lg border border-[#DEBBA5] bg-white px-3 py-2 text-sm text-[#6E402E] outline-none focus:border-[#6E402E]"
+                        >
+                            <option value="">Semua kategori</option>
+                        </select>
+                    </div>
+
+                    <div class="flex flex-wrap items-center gap-2">
+                        <label for="filterStatus" class="text-sm font-semibold text-[#6E402E]">
+                            Status
+                        </label>
+
+                        <select
+                            id="filterStatus"
+                            class="min-w-36 rounded-lg border border-[#DEBBA5] bg-white px-3 py-2 text-sm text-[#6E402E] outline-none focus:border-[#6E402E]"
+                        >
+                            <option value="">Semua status</option>
+                            <option value="aktif">Aktif</option>
+                            <option value="nonaktif">Nonaktif</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="w-full overflow-x-auto rounded-xl border border-[#DEBBA5]/80 bg-white shadow-sm">
+                    <table class="w-full min-w-[850px] border-collapse text-left">
+                        <thead>
+                            <tr class="bg-[#DEBBA5]/45 text-xs font-bold text-[#6E402E]">
+                                <th class="px-5 py-4">Nama Menu</th>
+                                <th class="px-5 py-4">Kategori</th>
+                                <th class="px-5 py-4">Harga Jual</th>
+                                <th class="px-5 py-4">Status</th>
+                                <th class="px-5 py-4">Resep</th>
+                                <th class="px-5 py-4 text-center">Aksi</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+                            
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="mt-5 flex items-center justify-end gap-2">
+                    <button
+                        type="button"
+                        disabled
+                        class="flex h-9 w-9 items-center justify-center rounded-lg border border-[#DEBBA5] bg-white text-sm text-[#6E402E]/40 disabled:cursor-not-allowed"
+                    >
+                        &lt;
+                    </button>
+
+                    <button
+                        type="button"
+                        disabled
+                        class="flex h-9 w-9 items-center justify-center rounded-lg border border-[#DEBBA5] bg-white text-sm text-[#6E402E]/40 disabled:cursor-not-allowed"
+                    >
+                        &gt;
+                    </button>
+                </div>
+            </section>
+        </main>
 
     </div>
 </body>
