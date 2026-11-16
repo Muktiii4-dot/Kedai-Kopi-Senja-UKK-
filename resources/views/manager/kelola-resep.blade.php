@@ -74,9 +74,56 @@
         </header>
 
         <section class="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+            <div>
+                <label for="pencarianMenu" class="mb-1.5 block text-[10px] font-semibold">Pilih Menu</label>
+                    <select id="pilihMenu" class="w-full rounded-lg border border-[#DEBBA5] bg-white px-3 py-2.5 text-[10px] outline-none transition focus:border-[#6E402E]">
+                        
+                    </select>
 
+                <button type="button" onclick="" class="inline-flex items-center justify-center gap-2 self-start rounded-lg bg-[#6E402E] px-4 py-2.5 text-[10px] font-semibold text-white shadow-sm transition hover:bg-[#593323] sm:self-auto">
+                    + Tambah Komposisi
+                </button>
+            </div>
+
+            <div>
+                <p class="mb-2 text-[10px] font-bold">Status Resep</p>
+                <div class="flex items-center gap-2">
+
+                </div>
+            </div>
+        </section>
+
+        <section>
+            <div class="mb-3 flex items-center justify-between">
+                <h2 class="text-sm font-bold">Komposisi Bahan</h2>
+            </div>
+
+            <div class="overflow-hidden rounded-xl border border-[#DEBBA5]/80 bg-white">
+                <div class="overflow-x-auto">
+                    <table class="w-full min-w-[680px] text-left">
+                        <thead class="bg-[#6E402E]">
+                            <tr class="text-[10px] font-bold">
+                                <th class="px-4 py-3">Bahan Baku</th>
+                                <th class="px-4 py-3">Takaran per Porsi</th>
+                                <th class="px-4 py-3">Satuan</th>
+                                <th class="px-4 py-3">Harga Bahan</th>
+                                <th class="px-4 py-3">Aksi</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="komposisiBody" class="divide-y divide-[#DEBBA5]/50 text-[10px]">
+
+                        </tbody>
+                    </table>
+
+                    <div id="emptyState" class="hidden px-4 py-12 text-center">
+
+                    </div>
+                </div>
+            </div>
         </section>
     </main>
+
     </div>
 </body>
 </html>
