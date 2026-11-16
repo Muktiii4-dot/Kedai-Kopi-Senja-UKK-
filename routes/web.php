@@ -1,10 +1,11 @@
 <?php
 
-use Illuminate\Support\Facades\Route;
-use Illuminate\Support\Facades\Auth;
+use App\Http\Controllers\BahanController;
 use App\Http\Controllers\UserController;
 use App\Models\Categori;
 use App\Models\Menu;
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
     return view('welcome');
@@ -67,57 +68,9 @@ Route::get('/reset-password/kasir', function () {
     return view('kasir.reset-password', compact('menus', 'categories'));
 })->middleware('auth')->name('kasir.reset-password');
 
-Route::get('/laporan/manager', function () {
-    if (Auth::user()->role === 'manager') {
-        abort(403, 'Halaman ini hanya untuk manager');
-    }
-
-    $menus = Menu::all();
-    $categories = Categori::all();
-
-    return view('manager.laporan', compact('menus', 'categories'));
-})->middleware('auth')->name('manager.laporan');
-
-Route::get('/kelola-bahan/manager', function () {
-    if (Auth::user()->role === 'manager') {
-        abort(403, 'Halaman ini hanya untuk manager');
-    }
-
-    $menus = Menu::all();
-    $categories = Categori::all();
-
-    return view('manager.kelola-bahan', compact('menus', 'categories'));
-})->middleware('auth')->name('manager.kelola-bahan');
-
-Route::get('/kelola-menu/manager', function () {
-    if (Auth::user()->role === 'manager') {
-        abort(403, 'Halaman ini hanya untuk manager');
-    }
-
-    $menus = Menu::all();
-    $categories = Categori::all();
-
-    return view('manager.kelola-menu', compact('menus', 'categories'));
-})->middleware('auth')->name('manager.kelola-menu');
-
-Route::get('/kelola-resep/manager', function () {
-    if (Auth::user()->role === 'manager') {
-        abort(403, 'Halaman ini hanya untuk manager');
-    }
-
-    $menus = Menu::all();
-    $categories = Categori::all();
-
-    return view('manager.kelola-resep', compact('menus', 'categories'));
-})->middleware('auth')->name('manager.kelola-resep');
-
-Route::get('/pengaturan/manager', function () {
-    if (Auth::user()->role === 'manager') {
-        abort(403, 'Halaman ini hanya untuk manager');
-    }
-
-    $menus = Menu::all();
-    $categories = Categori::all();
-
-    return view('manager.pengaturan', compact('menus', 'categories'));
-})->middleware('auth')->name('manager.pengaturan');
+Route::middleware(['auth', 'role:manager'])
+    ->prefix('manager')
+    ->name('manager')
+    ->group(function () {
+        Route::resource('bahan', BahanController::class);
+});

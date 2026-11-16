@@ -8,7 +8,7 @@
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
 <body>
-    <div x-data="posApp({{ Js::from($menus) }})" class="flex h-screen w-full overflow-hidden">
+    <div class="flex h-screen w-full overflow-hidden">
 
     <aside class="w-64 shrink-0 bg-[#F3E9E1] border-r border-wood/70 rounded-r-2xl flex flex-col justify-between z-10">
         <div>
@@ -20,26 +20,26 @@
             </div>
 
             <nav class="p-3 space-y-1.5 mt-1">
-                <a href="{{ route('manager.laporan') }}"
+                <a href="#"
                     class="flex items-center gap-3 px-3.5 py-2.5 rounded-lg bg-earthy text-ivory font-medium text-sm shadow-xs">
                     <span>Laporan</span>
                 </a>
 
-                <a href="{{ route('manager.kelola-bahan') }}"
+                <a href="#"
                     class="flex items-center gap-3 px-3.5 py-2.5 rounded-lg text-earthy/80 hover:bg-wood/40 hover:text-earthy font-medium text-sm transition">
                     <span>Kelola Bahan</span>
                 </a>
 
-                <a href="{{ route('manager.kelola-menu') }}"
+                <a href="#"
                     class="flex items-center gap-3 px-3.5 py-2.5 rounded-lg text-earthy/80 hover:bg-wood/40 hover:text-earthy font-medium text-sm transition">
                     <span>Kelola Menu</span>
                 </a>
 
-                <a href="{{ route('manager.kelola-resep') }}"
+                <a href="#"
                     class="flex items-center gap-3 px-3.5 py-2.5 rounded-lg text-earthy/80 hover:bg-wood/40 hover:text-earthy font-medium text-sm transition">
                     <span>Kelola Resep</span>
                 </a>
-                <a href="{{ route('manager.pengaturan') }}"
+                <a href="#"
                     class="flex items-center gap-3 px-3.5 py-2.5 rounded-lg text-earthy/80 hover:bg-wood/40 hover:text-earthy font-medium text-sm transition">
                     <span>Pengaturan</span>
                 </a>
@@ -176,7 +176,15 @@
                             </tr>
                         </thead>
                         <tbody>
-
+                            @foreach ( $ingredients as $ingredient )
+                                <tr>
+                                    <td>{{ $ingredient->nama_bahan }}</td>
+                                    <td>{{ $ingredient->stok }}</td>
+                                    <td>{{ $ingredient->harga_satuan }}</td>
+                                    <td>{{ $ingredient->harga_supplier_terakhir_update }}</td>
+                                    <td>{{ $ingredient->stok_minimum }}</td>
+                                </tr>
+                            @endforeach
                         </tbody>
                     </table>
                 </div>

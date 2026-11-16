@@ -65,12 +65,11 @@
     </aside>
 
     <main class="flex-1 flex flex-col bg-ivory overflow-hidden px-7 py-6">
-        <!-- Header & Search Bar -->
         <div class="flex items-center justify-between gap-4 mb-4">
             <h1 class="text-xl font-bold text-earthy">List Menu</h1>
             <div class="relative w-72">
                 <input type="text" x-model="search" placeholder="Cari menu"
-                        class="w-full px-3.5 py-2 text-sm bg-white/80 border border-wood rounded-lg text-earthy placeholder:text-earthy/45 focus:outline-none focus:border-earthy">
+                    class="w-full px-3.5 py-2 text-sm bg-white/80 border border-wood rounded-lg text-earthy placeholder:text-earthy/45 focus:outline-none focus:border-earthy">
             </div>
         </div>
 
