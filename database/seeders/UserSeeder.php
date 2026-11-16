@@ -13,14 +13,14 @@ class UserSeeder extends Seeder
      */
     public function run(): void
     {
-        User::created([
+        User::create([
             'name'=> 'Manager',
             'email'=> 'managerkedai@senja.com',
             'password'=> Hash::make('manager123'),
             'role'=> 'manager'
         ]);
 
-        User::created([
+        User::create([
             'name'=> 'Kasir',
             'email'=> 'kasirkedai@senja.com',
             'password'=> Hash::make('kasir123'),

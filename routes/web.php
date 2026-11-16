@@ -17,5 +17,13 @@ Route::get('/login/manager', [UserController::class, 'showManagerLoginForm'])
 Route::post('/login/manager', [UserController::class, 'login'])
     ->name('login.manager.submit');
 
+Route::get('/kelola-bahan/manager', function () {
+    return view('manager.kelola-bahan');
+})->middleware('auth')->name('manager.kelola-bahan');
+
+Route::get('/manager/tambah-bahan', function () {
+    return view('manager.tambah-bahan');
+})->name('manager.tambah-bahan');
+
 Route::post('/logout', [userController::class, 'logout'])
     ->name('logout');
