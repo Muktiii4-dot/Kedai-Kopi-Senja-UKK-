@@ -1,30 +1,26 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
-use App\Http\Controllers\LoginController;
-use App\Models\Menu;
-use App\Models\Categori;
+use App\Http\Controllers\UserController;
 
 Route::get('/', function () {
     return view('welcome');
 });
 
-Route::get('/login/kasir', [LoginController::class, 'showKasirLoginForm'])->name('login.kasir');
-Route::post('/login/kasir', [LoginController::class, 'loginKasir'])->name('login.kasir.prosess');
+Route::get('/login/kasir', [UserController::class, 'showKasirLoginFrom'])
+    ->name('login.kasir');
+Route::post('/login/kasir', [UserController::class, 'login'])
+    ->name('login.kasir.submit');
 
-Route::get('/login/manager', [LoginController::class, 'showManagerLoginForm'])->name('login.manager');
-Route::post('/login/manager', [LoginController::class, 'loginManager'])->name('login.manager.prosess');
+Route::middleware(['auth', 'role:kasir'])->group(function () {
+    Route::get('/kasir/input-pesanan', [UserController::class, 'input-pesanan']);
+});
 
-Route::post('/login/proses', [LoginController::class, 'prosesLogin'])->name('login.proses');
+Route::get('/login/manager', [UserController::class, 'showManagerLoginForm'])
+    ->name('login.manager');
+Route::post('/login/manager', [UserController::class, 'login'])
+    ->name('login.manager.submit');
 
-Route::get('/kasir/input-pesanan', function () {
-    $menus = Menu::all();
-    $categories = Categori::all();
-    return view ('kasir.input-pesanan', compact('menus', 'categories'));
-})->name('kasir.input-pesanan');
-
-Route::middleware(['auth'])->group(function () {
-    Route::get('manager/dashboard', function () {
-        return view('manager.dashboard-manager');
-    });
+Route::middleware(['auth', 'role:manager'])->group(function () {
+    Route::get('/manager/laporan', [UserController::class, 'laporan']);
 });

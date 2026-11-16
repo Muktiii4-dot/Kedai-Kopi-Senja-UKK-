@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta http-equiv="X-UA-Compatible" content="ie=edge">
-    <title>Login-Kasir | Kopi Senja</title>
+    <title>Login Kasir | Kedai Kopi Senja</title>
 
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
@@ -30,7 +30,7 @@
                     <p class="mt-1 text-sm text-[#806E62]">Masuk untuk mengelola pesanan</p>
                 </div>
 
-                <form action="{{ route('login.kasir') }}" method="POST" class="space-y-5">
+                <form action="{{ route('login.kasir.submit') }}" method="POST" class="space-y-5">
                     @csrf
                     <input type="hidden" name="tipe_login" value="kasir">
                     <div>
