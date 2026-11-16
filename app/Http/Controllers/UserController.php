@@ -3,7 +3,7 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
-use illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Auth;
 use App\Models\User;
 
 class UserController extends Controller
@@ -43,11 +43,24 @@ class UserController extends Controller
             }
         }
 
-        $user = User::create([
-            'email' => $validated['email'],
-            'password' => bcrypt($validated['password']),
-        ]);
+        return back()->withErrors([
+            'email' => 'Email atau Password salah',
+        ])->onlyInput('email');
+    }
 
-        return redirect()->route('login');
+    public function logout(Request $request)
+    {
+        $role = Auth::user()->role ?? null;
+
+        Auth::logout();
+
+        $request->session()->invalidate();
+        $request->session()->regenerateToken();
+
+        if ($role === 'Manager') {
+            return redirect()->route('login.manager');
+        }
+
+        return redirect()->route('login.kasir');
     }
 }

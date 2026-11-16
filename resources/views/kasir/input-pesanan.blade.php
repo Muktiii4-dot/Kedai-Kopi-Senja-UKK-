@@ -25,17 +25,17 @@
                     <span>Input Pesanan</span>
                 </a>
 
-                <a href="#"
+                <a href="{{ route('kasir.list-pesanan') }}"
                     class="flex items-center gap-3 px-3.5 py-2.5 rounded-lg text-earthy/80 hover:bg-wood/40 hover:text-earthy font-medium text-sm transition">
                     <span>List Pesanan</span>
                 </a>
 
-                <a href="#"
+                <a href="{{ route('kasir.reset-password') }}"
                     class="flex items-center gap-3 px-3.5 py-2.5 rounded-lg text-earthy/80 hover:bg-wood/40 hover:text-earthy font-medium text-sm transition">
                     <span>Reset Password Pelanggan</span>
                 </a>
 
-                <a href="#"
+                <a href="{{ route('kasir.pengaturan') }}"
                     class="flex items-center gap-3 px-3.5 py-2.5 rounded-lg text-earthy/80 hover:bg-wood/40 hover:text-earthy font-medium text-sm transition">
                     <span>Pengaturan</span>
                 </a>
@@ -52,7 +52,7 @@
                     <p class="text-[11px] text-earthy/65 truncate">{{ auth()->user()->email ?? 'kasir@email.com' }}</p>
                 </div>
             </div>
-            <form method="POST" action="#">
+            <form method="POST" action="{{ route('logout') }}">
                 @csrf
                 <button type="submit" title="Keluar"
                         class="p-2 rounded-lg bg-ivory border border-wood hover:bg-wood/40 text-earthy transition">
