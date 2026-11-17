@@ -3,6 +3,10 @@
 use App\Http\Controllers\UserController;
 use App\Http\Controllers\kasir\OrderController;
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\manager\BahanController;
+use App\Http\Controllers\manager\LaporanController;
+use App\Http\Controllers\manager\MenuController;
+use App\Http\Controllers\manager\ResepController;
 
 Route::get('/', function () {
     return view('welcome');
@@ -35,6 +39,10 @@ Route::controller(OrderController::class)->group(function () {
 Route::controller(BahanController::class)->group(function () {
     Route::get('/kelola-bahan/manager', 'index')->name('manager.kelola-bahan');
     Route::get('/tambah-bahan/manager', 'create')->name('manager.tambah-bahan');
+    Route::post('/bahan/manager', 'store')->name('manager.bahan.store');
+    Route::get('/edit-bahan/{ingredient}/manager', 'edit')->name('manager.bahan.edit');
+    Route::put('/bahan/{ingredient}/manager', 'update')->name('manager.bahan.update');
+    Route::delete('/bahan/{ingredient}/manager', 'destroy')->name('manager.bahan.destroy');
 });
 
 Route::controller(MenuController::class)->group(function () {
@@ -45,6 +53,11 @@ Route::controller(MenuController::class)->group(function () {
 Route::controller(ResepController::class)->group(function () {
     Route::get('/kelola-resep/manager', 'index')->name('manager.kelola-resep');
     Route::get('/tambah-resep/manager', 'create')->name('manager.tambah-resep');
+    Route::post('/menu/manager', 'store')->name('manager.menu.store');
+    Route::get('/edit-menu/{menu}/manager', 'edit')->name('manager.menu.edit');
+    Route::put('/menu/{menu}/manager', 'update')->name('manager.menu.update');
+    Route::patch('/menu/{menu}/status/manager', 'toggle')->name('manager.menu.toggle');
+    Route::delete('/menu/{menu}/manager', 'destroy')->name('manager.menu.destroy');
 });
 
 Route::controller(LaporanController::class)->group(function () {

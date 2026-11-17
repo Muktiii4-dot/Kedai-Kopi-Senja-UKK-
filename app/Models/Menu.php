@@ -47,6 +47,11 @@ class Menu extends Model
         ->min();
     }
 
+    public function orderDetails()
+    {
+        return $this->hasMany(OrderDetail::class, 'id_menu');
+    }
+
     public function hpp()
     {
         return (float) $this->recipes

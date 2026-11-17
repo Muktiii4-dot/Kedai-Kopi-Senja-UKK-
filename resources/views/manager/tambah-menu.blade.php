@@ -1,68 +1,88 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="id">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Tambah Menu | Kedai Kopi Senja</title>
+    <title>{{ isset($menu) ? 'Ubah' : 'Tambah' }} Menu | Kedai Kopi Senja</title>
 
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
 <body>
+    @php
+        $edit  = isset($menu);
+        $input = 'w-full rounded-lg border border-[#DEBBA5] px-3 py-2.5 text-xs outline-none focus:border-[#6E402E]';
+        $statusSekarang = (string) old('tersedia', $edit ? (int) $menu->tersedia : 1);
+    @endphp
+
     <div class="mx-auto mt-10 w-full max-w-5xl rounded-xl border border-[#DEBBA5] bg-white p-8 shadow-sm sm:p-10">
         <div class="mb-7 border-b border-[#DEBBA5]/50 pb-5">
-            <h2 class="text-2xl font-bold text-[#6E402E]">Tambah Menu</h2>
+            <h2 class="text-2xl font-bold text-[#6E402E]">{{ $edit ? 'Ubah Menu' : 'Tambah Menu' }}</h2>
         </div>
 
-        <form>
+        <form method="POST" action="{{ $edit ? route('manager.menu.update', $menu) : route('manager.menu.store') }}">
+            @csrf
+            @if($edit) @method('PUT') @endif
+
             <div class="mb-4">
                 <label class="mb-1.5 block text-xs font-semibold text-[#6E402E]">Nama Menu</label>
-                <input type="text" placeholder="Contoh: Kopi Susu Gula Aren" 
-                class="w-full rounded-lg border border-[#DEBBA5] px-3 py-2.5 text-xs outline-none focus:border-[#6E402E]">
+                <input type="text" name="nama_menu" required placeholder="Contoh: Kopi Susu Gula Aren"
+                        value="{{ old('nama_menu', $menu->nama_menu ?? '') }}" class="{{ $input }}">
+                @error('nama_menu') <p class="mt-1 text-[11px] text-red-600">{{ $message }}</p> @enderror
             </div>
 
             <div class="mb-4 grid grid-cols-1 gap-4 sm:grid-cols-2">
                 <div>
                     <label class="mb-1.5 block text-xs font-semibold text-[#6E402E]">Kategori</label>
-                    <select class="w-full rounded-lg border border-[#DEBBA5] px-3 py-2.5 text-xs outline-none focus:border-[#6E402E]">
+                    <select name="id_kategori" required class="{{ $input }}">
                         <option value="">Pilih Kategori</option>
-                        <option value="">Kopi</option>
-                        <option value="">NonKopi</option>
-                        <option value="">Makanan</option>
+                        @foreach($categories as $c)
+                            <option value="{{ $c->id }}" @selected((string) old('id_kategori', $menu->id_kategori ?? '') === (string) $c->id)>{{ $c->nama_kategori }}</option>
+                        @endforeach
                     </select>
+                    @if($categories->isEmpty())
+                        <p class="mt-1 text-[11px] text-red-600">Belum ada kategori. Jalankan seeder kategori terlebih dahulu.</p>
+                    @endif
+                    @error('id_kategori') <p class="mt-1 text-[11px] text-red-600">{{ $message }}</p> @enderror
                 </div>
 
                 <div>
-                    <label class="mb-1.5 block text-xs font-semibold text-[#6E402E]">harga</label>
+                    <label class="mb-1.5 block text-xs font-semibold text-[#6E402E]">Harga Jual</label>
                     <div class="relative">
                         <span class="absolute left-3 top-1/2 -translate-y-1/2 text-xs text-[#6E402E]/60">Rp</span>
-                        <input type="number" placeholder="0"
-                        class="w-full rounded-lg border border-[#DEBBA5] py-2.5 pl-10 pr-3 text-xs outline-none focus:border-[#6E402E]">
+                        <input type="number" name="harga" step="any" min="0" required placeholder="0"
+                                value="{{ old('harga', $edit ? (float) $menu->harga : '') }}"
+                                class="w-full rounded-lg border border-[#DEBBA5] py-2.5 pl-10 pr-3 text-xs outline-none focus:border-[#6E402E]">
                     </div>
+                    @error('harga') <p class="mt-1 text-[11px] text-red-600">{{ $message }}</p> @enderror
                 </div>
             </div>
 
-            <div>
+            <div class="mb-4">
                 <label class="mb-1.5 block text-xs font-semibold text-[#6E402E]">Status</label>
-                <select class="w-full rounded-lg border border-[#DEBBA5] px-3 py-2.5 text-xs outline-none focus:border-[#6E402E]">
-                    <option value="">Pilih Status</option>
-                    <option value="">Aktif</option>
-                    <option value="">NonAktif</option>
+                <select name="tersedia" required class="{{ $input }}">
+                    <option value="1" @selected($statusSekarang === '1')>Aktif (tampil di kasir)</option>
+                    <option value="0" @selected($statusSekarang === '0')>Nonaktif (disembunyikan dari kasir)</option>
                 </select>
+                @error('tersedia') <p class="mt-1 text-[11px] text-red-600">{{ $message }}</p> @enderror
             </div>
 
-            <div class="mb-5">
-                <label class="mb-1.5 block text-xs font-semibold text-[#6E402E]">Resep</label>
-                <select class="w-full rounded-lg border border-[#DEBBA5] px-3 py-2.5 text-xs outline-none focus:border-[#6E402E]">
-                    <option value="">Pilih Resep</option>
-                </select>
+            <div class="mb-4">
+                <label class="mb-1.5 block text-xs font-semibold text-[#6E402E]">Deskripsi (opsional)</label>
+                <textarea name="deskripsi" rows="3" maxlength="500" placeholder="Deskripsi singkat menu"
+                            class="{{ $input }}">{{ old('deskripsi', $menu->deskripsi ?? '') }}</textarea>
+                @error('deskripsi') <p class="mt-1 text-[11px] text-red-600">{{ $message }}</p> @enderror
             </div>
+
+            <p class="mb-5 rounded-lg bg-[#F3E9E1] px-3 py-2 text-[11px] text-[#6E402E]/70">
+                Resep (bahan dan takaran) diatur di halaman Kelola Resep setelah menu disimpan.
+                Menu tanpa resep tidak bisa dipesan oleh kasir.
+            </p>
 
             <div class="flex justify-end gap-2">
-                <a href="{{ route('manager.kelola-menu') }}" class="rounded-lg border border-[#DEBBA5] bg-[#F3E9E1]  px-5 py-2.5 text-xs font-semibold text-[#6E402E] hover:bg-[#DEBBA5]">
+                <a href="{{ route('manager.kelola-menu') }}" class="rounded-lg border border-[#DEBBA5] bg-[#F3E9E1] px-5 py-2.5 text-xs font-semibold text-[#6E402E] hover:bg-[#DEBBA5]">
                     Batal
                 </a>
-
-                <button type="button" class="rounded-lg bg-[#6E402E] px-5 py-2.5 text-xs font-semibold text-white hover:bg-[#593323]">
+                <button type="submit" class="rounded-lg bg-[#6E402E] px-5 py-2.5 text-xs font-semibold text-white hover:bg-[#593323]">
                     Simpan Menu
                 </button>
             </div>
