@@ -8,7 +8,7 @@
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
 <body>
-    <div x-data="posApp({{ Js::from($menus) }})" class="flex h-screen w-full overflow-hidden">
+    <div class="flex h-screen w-full overflow-hidden">
 
     <aside class="w-64 shrink-0 bg-[#F3E9E1] border-r border-wood/70 rounded-r-2xl flex flex-col justify-between z-10">
         <div>
@@ -56,7 +56,7 @@
                     <p class="text-[11px] text-earthy/65 truncate">{{ auth()->user()->email ?? 'manager@email.com' }}</p>
                 </div>
             </div>
-            <form method="POST" action="#">
+            <form method="POST" action="{{ route('logout') }}">
                 @csrf
                 <button type="submit" title="Keluar"
                         class="p-2 rounded-lg bg-ivory border border-wood hover:bg-wood/40 text-earthy transition">
@@ -68,60 +68,101 @@
         </div>
     </aside>
 
-    <main class="ml-[230px] flex min-h-screen min-w-0 flex-1 flex-col">
-        <header class="flex h-[76px] items-center justofy-between border-b border-[#DEBBA5]/60 bg-white/60 px-6 sm:px-8">
-            <h1 class="text-lg font-bold">Kelola Resep</h1>
+    <main class="flex min-h-screen min-w-0 flex-1 flex-col">
+
+        <header class="flex h-[76px] shrink-0 items-center justify-between border-b border-[#DEBBA5]/60 bg-white px-6 sm:px-8">
+            <h1 class="text-lg font-bold text-[#6E402E]">
+                Kelola Resep
+            </h1>
         </header>
 
-        <section class="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
-            <div>
-                <label for="pencarianMenu" class="mb-1.5 block text-[10px] font-semibold">Pilih Menu</label>
-                    <select id="pilihMenu" class="w-full rounded-lg border border-[#DEBBA5] bg-white px-3 py-2.5 text-[10px] outline-none transition focus:border-[#6E402E]">
-                        
+        <div class="flex-1 space-y-6 overflow-y-auto p-6 sm:p-8">
+            <section>
+                <div class="mb-4">
+                    <h2 class="text-base font-bold text-[#6E402E]">
+                        Kelola Resep
+                    </h2>
+                </div>
+
+                <div class="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+                    <div class="w-full sm:max-w-xs">
+                        <label for="pencarianMenu" class="mb-1.5 block text-xs font-semibold text-[#6E402E]">
+                            Cari menu
+                        </label>
+                        <input type="text" id="pencarianMenu" placeholder="Nama menu..."
+                        class="w-full rounded-lg border border-[#DEBBA5] bg-white px-3 py-2.5 text-xs outline-none transition focus:border-[#6E402E] focus:ring-2 focus:ring-[#6E402E]/10">
+                    </div>
+
+                    <a href="{{ route('manager.tambah-resep') }}"
+                        class="inline-flex items-center justify-center gap-2 self-start rounded-lg bg-[#6E402E] px-4 py-2.5 text-xs font-semibold text-white shadow-sm transition hover:bg-[#593323] sm:self-auto">
+                        <span class="text-base leading-none">+</span>
+                        Tambah Komposisi
+                    </a>
+                </div>
+            </section>
+
+            <section class="grid grid-cols-1 gap-5 rounded-xl border border-[#DEBBA5]/70 bg-[#F3E9E1] p-5 sm:grid-cols-2">
+                <div>
+                    <label for="pilihMenu" class="mb-2 block text-xs font-bold text-[#6E402E]">
+                        Pilih Menu
+                    </label>
+
+                    <select
+                        id="pilihMenu"
+                        class="w-full rounded-lg border border-[#DEBBA5] bg-white px-3 py-2.5 text-xs outline-none transition focus:border-[#6E402E]"
+                    >
+                        <option value="">Pilih menu</option>
                     </select>
 
-                <button type="button" onclick="" class="inline-flex items-center justify-center gap-2 self-start rounded-lg bg-[#6E402E] px-4 py-2.5 text-[10px] font-semibold text-white shadow-sm transition hover:bg-[#593323] sm:self-auto">
-                    + Tambah Komposisi
-                </button>
-            </div>
-
-            <div>
-                <p class="mb-2 text-[10px] font-bold">Status Resep</p>
-                <div class="flex items-center gap-2">
-
+                    <p class="mt-2 text-[10px] text-[#8B7770]">
+                        Pilih menu untuk melihat komposisi bahan yang digunakan.
+                    </p>
                 </div>
-            </div>
-        </section>
 
-        <section>
-            <div class="mb-3 flex items-center justify-between">
-                <h2 class="text-sm font-bold">Komposisi Bahan</h2>
-            </div>
+                <div>
+                    <p class="mb-2 text-xs font-bold text-[#6E402E]">
+                        Status Resep
+                    </p>
 
-            <div class="overflow-hidden rounded-xl border border-[#DEBBA5]/80 bg-white">
-                <div class="overflow-x-auto">
-                    <table class="w-full min-w-[680px] text-left">
-                        <thead class="bg-[#6E402E]">
-                            <tr class="text-[10px] font-bold">
-                                <th class="px-4 py-3">Bahan Baku</th>
-                                <th class="px-4 py-3">Takaran per Porsi</th>
-                                <th class="px-4 py-3">Satuan</th>
-                                <th class="px-4 py-3">Harga Bahan</th>
-                                <th class="px-4 py-3">Aksi</th>
-                            </tr>
-                        </thead>
+                    <div class="flex items-center gap-2">
+                        <span class="text-sm font-semibold text-[#6E402E]">
+                            Belum dipilih
+                        </span>
+                    </div>
 
-                        <tbody id="komposisiBody" class="divide-y divide-[#DEBBA5]/50 text-[10px]">
+                    <p class="mt-2 text-[10px] text-[#8B7770]">
+                        Jumlah bahan terdaftar akan ditampilkan setelah menu dipilih.
+                    </p>
+                </div>
+            </section>
 
-                        </tbody>
-                    </table>
+            <section>
+                <div class="mb-3 flex items-center justify-between">
+                    <h2 class="text-sm font-bold text-[#6E402E]">
+                        Komposisi Bahan
+                    </h2>
+                </div>
 
-                    <div id="emptyState" class="hidden px-4 py-12 text-center">
+                <div class="overflow-hidden rounded-xl border border-[#DEBBA5]/80 bg-white">
+                    <div class="overflow-x-auto">
+                        <table class="w-full min-w-[680px] text-left">
+                            <thead class="bg-[#DEBBA5]/50">
+                                <tr class="text-[10px] font-bold text-[#6E402E]">
+                                    <th class="px-4 py-3">Bahan Baku</th>
+                                    <th class="px-4 py-3">Takaran per Porsi</th>
+                                    <th class="px-4 py-3">Satuan</th>
+                                    <th class="px-4 py-3">Harga Bahan</th>
+                                    <th class="px-4 py-3">Aksi</th>
+                                </tr>
+                            </thead>
+                            <tbody id="komposisiBody" class="divide-y divide-[#DEBBA5]/50 text-[10px]">
 
+                            </tbody>
+                        </table>
                     </div>
                 </div>
-            </div>
-        </section>
+            </section>
+        </div>
     </main>
 
     </div>

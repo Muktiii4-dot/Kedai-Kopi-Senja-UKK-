@@ -8,7 +8,7 @@
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
 <body>
-    <div x-data="posApp({{ Js::from($menus) }})" class="flex h-screen w-full overflow-hidden">
+    <div class="flex h-screen w-full overflow-hidden">
 
     <aside class="w-64 shrink-0 bg-[#F3E9E1] border-r border-wood/70 rounded-r-2xl flex flex-col justify-between z-10">
         <div>

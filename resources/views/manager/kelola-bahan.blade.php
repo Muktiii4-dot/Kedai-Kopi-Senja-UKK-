@@ -20,26 +20,26 @@
             </div>
 
             <nav class="p-3 space-y-1.5 mt-1">
-                <a href="#"
+                <a href="{{ route('manager.laporan') }}"
                     class="flex items-center gap-3 px-3.5 py-2.5 rounded-lg bg-earthy text-ivory font-medium text-sm shadow-xs">
                     <span>Laporan</span>
                 </a>
 
-                <a href="#"
+                <a href="{{ route('manager.kelola-bahan') }}"
                     class="flex items-center gap-3 px-3.5 py-2.5 rounded-lg text-earthy/80 hover:bg-wood/40 hover:text-earthy font-medium text-sm transition">
                     <span>Kelola Bahan</span>
                 </a>
 
-                <a href="#"
+                <a href="{{ route('manager.kelola-menu') }}"
                     class="flex items-center gap-3 px-3.5 py-2.5 rounded-lg text-earthy/80 hover:bg-wood/40 hover:text-earthy font-medium text-sm transition">
                     <span>Kelola Menu</span>
                 </a>
 
-                <a href="#"
+                <a href="{{ route('manager.kelola-resep') }}"
                     class="flex items-center gap-3 px-3.5 py-2.5 rounded-lg text-earthy/80 hover:bg-wood/40 hover:text-earthy font-medium text-sm transition">
                     <span>Kelola Resep</span>
                 </a>
-                <a href="#"
+                <a href="{{ route('manager.pengaturan') }}"
                     class="flex items-center gap-3 px-3.5 py-2.5 rounded-lg text-earthy/80 hover:bg-wood/40 hover:text-earthy font-medium text-sm transition">
                     <span>Pengaturan</span>
                 </a>
@@ -56,7 +56,7 @@
                     <p class="text-[11px] text-earthy/65 truncate">{{ auth()->user()->email ?? 'manager@email.com' }}</p>
                 </div>
             </div>
-            <form method="POST" action="#">
+            <form method="POST" action="{{ route('logout') }}">
                 @csrf
                 <button type="submit" title="Keluar"
                         class="p-2 rounded-lg bg-ivory border border-wood hover:bg-wood/40 text-earthy transition">
@@ -68,7 +68,7 @@
         </div>
     </aside>
 
-    <main class="ml-[230px] flex min-h-screen min-w-0 flex-1 flex-col p-5 sm:p-7 lg:p-8">
+    <main class="flex min-h-screen min-w-0 flex-1 flex-col p-5 sm:p-7 lg:p-8">
         <header class="mb-5 flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
             <div>
                 <h1 class="text-xl font-bold tracking-tight">Kelola Bahan</h1>
@@ -79,23 +79,14 @@
                     Catat Stok Masuk
                 </button>
 
-                <button type="button" onclick="" class="flex item-center gap-2 rounded-lg border border-[#6E402E]/25 bg-white px-3.5 py-2.5 text-[10px] font-semibold text-[#6E402E] transition hover:bg-[#DEBBA5]/30">
+                <a href="{{ route('manager.tambah-bahan') }}" class="flex item-center gap-2 rounded-lg border border-[#6E402E]/25 bg-white px-3.5 py-2.5 text-[10px] font-semibold text-[#6E402E] transition hover:bg-[#DEBBA5]/30">
+                    <span class="text-lg leading-none">+</span>
                     Tambah Bahan
-                </button>
+                </a>
             </div>
         </header>
 
         <section class="mb-5 grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-4">
-            <div class="rounded-xl border border-[#DEBBA5]/80 bg-white/75 p-4">
-                <p class="text-[10px] font-medium text-[#6E402E]/60">Total Jenis Bahan</p>
-
-                <div class="mt-2 flex items-center justify-between">
-                    <div>
-                        <p class="mt-0.5 text-[9px] text-[#6E402E]/50">Terdaftar</p>
-                    </div>
-                </div>
-            </div>
-
             <div class="rounded-xl border border-[#DEBBA5]/80 bg-white/75 p-4">
                 <p class="text-[10px] font-medium text-[#6E402E]/60">Total Jenis Bahan</p>
 

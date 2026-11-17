@@ -63,4 +63,19 @@ class UserController extends Controller
 
         return redirect()->route('login.kasir');
     }
+
+    public function logout(Request $request)
+    {
+        $role = Auth::user()->role;
+        Auth::logout();
+
+        $request->session()->invalidate();
+        $request->session()->regenerateToken();
+
+        if ($role === 'Manager') {
+            return redirect()->route('login.manager')->with('success', 'Manager telah berhasil logout');
+        }
+
+        return redirect()->route('login.kasir')->with('success', 'Kasir telah berhasil logout');
+    }
 }

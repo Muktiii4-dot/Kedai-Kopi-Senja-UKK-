@@ -15,7 +15,7 @@ return new class extends Migration
             $table->id();
             $table->foreignId('id_pembelian')->constrained('purchases')->onDelete('cascade');
             $table->foreignId('id_bahan')->constrained('ingredients')->onDelete('cascade');
-            $table->string('jumlah');
+            $table->decimal('jumlah', 10,2);
             $table->decimal('subtotal', 8,2);
             $table->timestamps();
         });
