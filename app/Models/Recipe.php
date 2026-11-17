@@ -18,7 +18,7 @@ class Recipe extends Model
         'nama_resep',
     ];
 
-    public function menu()
+    public function Menu()
     {
         return $this->belongsTo(menu::class, 'id_menu');
     }

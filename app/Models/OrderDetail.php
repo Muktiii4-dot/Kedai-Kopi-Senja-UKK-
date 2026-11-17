@@ -20,12 +20,12 @@ class OrderDetail extends Model
         'subtotal',
     ];
 
-    public function order()
+    public function Order()
     {
         return $this->belongsTo(Order::class, 'id_order');
     }
 
-    public function menu()
+    public function Menu()
     {
         return $this->belongsTo(menu::class, 'id_menu');
     }

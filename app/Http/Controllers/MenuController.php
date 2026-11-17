@@ -10,21 +10,19 @@ class MenuController extends Controller
 {
     public function inputPesanan()
     {
-        $categories = Categori::orderBy('nama_kategori')
-        ->pluck('nama_kategori');
+        $categories = Categori::orderBy('nama_kategori')->pluck('nama_kategori');
 
-        $menus = Menu::query()
-        ->leftJoin('categories', 'menus.id_kategori', '=', 'categories.id')
-        ->where('menus.tersedia', true)->select('menus.id', 'menus.nama_menu', 'menus.harga', 'menus.id_kategori', 'categories.nama_kategori')
-        ->orderBy('menus.nama_menu')->get()
-        ->map(function ($menu) {
-            return [
-                'id' => $menu->id,
-                'name' => $menu->nama_menu,
-                'price' => (float) $menu->harga,
-                'category' => $menu->nama_kategori,
-            ];
-        });
+        $menus = Menu::with(['kategori', 'recipes.ingredient'])
+        ->where('tersedia', true)
+        ->orderby('nama_menu')
+        ->gat()
+        ->map(fn ($m) => [
+            'id' => $m->id,
+            'name' => $m->nama_menu,
+            'price' => (float) $m->harga,
+            'category' => $m->kategori?->nama_kategori,
+            'habis' => $m->porsiTersedia() < 1,
+        ]);
 
         return view('kasir.input-pesanan', compact('menus', 'categories'));
     }
