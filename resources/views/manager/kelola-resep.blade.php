@@ -70,20 +70,14 @@
 
     <main class="flex min-h-screen min-w-0 flex-1 flex-col">
 
-        <header class="flex h-[76px] shrink-0 items-center justify-between border-b border-[#DEBBA5]/60 bg-white px-6 sm:px-8">
-            <h1 class="text-lg font-bold text-[#6E402E]">
-                Kelola Resep
-            </h1>
+        <header class="flex h-[76px] shrink-0 items-center justify-between  bg-white px-6 sm:px-8">
+            <div>
+                <h1 class="text-xl font-bold tracking-tight">Kelola Resep</h1>
+            </div>
         </header>
 
         <div class="flex-1 space-y-6 overflow-y-auto p-6 sm:p-8">
             <section>
-                <div class="mb-4">
-                    <h2 class="text-base font-bold text-[#6E402E]">
-                        Kelola Resep
-                    </h2>
-                </div>
-
                 <div class="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
                     <div class="w-full sm:max-w-xs">
                         <label for="pencarianMenu" class="mb-1.5 block text-xs font-semibold text-[#6E402E]">

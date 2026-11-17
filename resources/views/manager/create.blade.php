@@ -11,7 +11,6 @@
     <a href="{{ route('manager.kelola-bahan') }}">← Kembali</a>
     <br><br>
 
-    {{-- Menampilkan pesan error validasi --}}
     @if ($errors->any())
         <div style="color: red; margin-bottom: 15px;">
             <ul>

@@ -70,7 +70,9 @@
 
     <main class="flex min-h-screen min-w-0 flex-1 flex-col px-7 py-6 lg:px-9">
         <header class="mb-5">
-            <h1 class="text-xl font-bold tracking-tight text-[#6E402E]">Pengaturan</h1>
+            <div>
+                <h1 class="text-xl font-bold tracking-tight">Kelola Bahan</h1>
+            </div>
         </header>
 
         <section class="min-h-[500px] rounded-xl border border-[#DEBBA5]/80 bg-white p-5 sm:p-6">

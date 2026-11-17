@@ -70,23 +70,13 @@
 
     <main class="flex min-w-0 flex-1 flex-col">
 
-            <header class="flex h-16 shrink-0 items-center justify-between border-b border-[#DEBBA5]/50 bg-white px-6 lg:px-8">
-                <h2 class="text-lg font-bold text-[#6E402E]">
-                    Kelola Menu
-                </h2>
+            <header class="flex h-16 shrink-0 items-center justify-between bg-white px-6 lg:px-8">
+                <div>
+                    <h1 class="text-xl font-bold tracking-tight">Kelola Menu</h1>
+                </div>
             </header>
 
             <section class="flex-1 p-6 lg:p-8">
-
-                <div class="mb-6">
-                    <h1 class="text-xl font-bold text-[#6E402E]">
-                        Kelola Menu
-                    </h1>
-                    <p class="mt-1 text-sm text-[#8B7770]">
-                        Cari, filter, dan kelola menu yang tersedia di kedai.
-                    </p>
-                </div>
-
                 <div class="mb-5 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
                     <div class="w-full sm:max-w-md">
                         <label for="searchMenu" class="mb-2 block text-sm font-semibold text-[#6E402E]">

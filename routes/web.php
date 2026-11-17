@@ -1,10 +1,7 @@
 <?php
 
-use App\Http\Controllers\BahanController;
 use App\Http\Controllers\UserController;
-use App\Models\Categori;
-use App\Models\Menu;
-use Illuminate\Support\Facades\Auth;
+use App\Http\Controllers\MenuController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
@@ -56,9 +53,9 @@ Route::get('/laporan/manager', function () {
 
 
 // route fitur kasir //
-Route::get('/input-pesanan/kasir', function () {
-    return view('kasir.input-pesanan');
-})->middleware('auth')->name('kasir.input-pesanan');
+Route::get('/input-pesanan/kasir', [MenuController::class, 'inputPesanan'])
+    ->middleware('auth')
+    ->name('kasir.input-pesanan');
 
 Route::get('/list-pesanan/kasir', function () {
     return view('kasir.list-pesanan');
@@ -74,3 +71,4 @@ Route::get('/pengaturan/kasir', function () {
 
 Route::post('/logout', [userController::class, 'logout'])
     ->name('logout');
+

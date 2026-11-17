@@ -19,4 +19,14 @@ class OrderDetail extends Model
         'harga_satuan',
         'subtotal',
     ];
+
+    public function order()
+    {
+        return $this->belongsTo(Order::class, 'id_order');
+    }
+
+    public function menu()
+    {
+        return $this->belongsTo(menu::class, 'id_menu');
+    }
 }

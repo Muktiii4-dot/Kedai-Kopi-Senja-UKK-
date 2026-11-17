@@ -167,15 +167,7 @@
                             </tr>
                         </thead>
                         <tbody>
-                            @foreach ( $ingredients as $ingredient )
-                                <tr>
-                                    <td>{{ $ingredient->nama_bahan }}</td>
-                                    <td>{{ $ingredient->stok }}</td>
-                                    <td>{{ $ingredient->harga_satuan }}</td>
-                                    <td>{{ $ingredient->harga_supplier_terakhir_update }}</td>
-                                    <td>{{ $ingredient->stok_minimum }}</td>
-                                </tr>
-                            @endforeach
+                            
                         </tbody>
                     </table>
                 </div>

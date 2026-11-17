@@ -17,4 +17,14 @@ class Recipe extends Model
         'jumlah_bahan',
         'nama_resep',
     ];
+
+    public function menu()
+    {
+        return $this->belongsTo(menu::class, 'id_menu');
+    }
+
+    public function ingredient()
+    {
+        return $this->belongsTo(Ingredient::class, 'id_bahan');
+    }
 }

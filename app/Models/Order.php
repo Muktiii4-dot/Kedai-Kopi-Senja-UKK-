@@ -23,4 +23,19 @@ class Order extends Model
         'pajak',
         'total',
     ];
+
+    public function pelanggan()
+    {
+        return $this->belongsTo(User::class, 'id_pelanggan');
+    }
+
+    public function kasir()
+    {
+        return $this->belongsTo(User::class, 'id_kasir');
+    }
+
+    public function details()
+    {
+        return $this->hasMany(OrderDetail::class, 'id_order');
+    }
 }

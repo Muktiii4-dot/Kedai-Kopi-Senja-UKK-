@@ -68,9 +68,11 @@
         </div>
     </aside>
 
-    <main class="ml-[230px] flex min-h-screen min-w-0 flex-1 flex-col p-5 sm:p-7 lg:p-8">
+    <main class="flex min-h-screen min-w-0 flex-1 flex-col px-7 py-6 lg:px-9">
         <header class="mb-6 flex flex-col justify-between gap-4 xl:flex-row xl:items-center">
-            <h1 class="text-xl font-bold tracking-tight text-[#6E402E]">Laporan</h1>
+            <div>
+                <h1 class="text-xl font-bold tracking-tight">Laporan</h1>
+            </div>
 
             <div class="flex flex-wrap items-center gap-2">
                 <div class="flex items-center gap-1.5 rounded-lg border border-[#DEBBA5]/80 bg-white/70 p-1">
