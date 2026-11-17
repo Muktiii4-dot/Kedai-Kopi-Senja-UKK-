@@ -48,16 +48,18 @@ Route::controller(BahanController::class)->group(function () {
 Route::controller(MenuController::class)->group(function () {
     Route::get('/kelola-menu/manager', 'index')->name('manager.kelola-menu');
     Route::get('/tambah-menu/manager', 'create')->name('manager.tambah-menu');
-});
-
-Route::controller(ResepController::class)->group(function () {
-    Route::get('/kelola-resep/manager', 'index')->name('manager.kelola-resep');
-    Route::get('/tambah-resep/manager', 'create')->name('manager.tambah-resep');
     Route::post('/menu/manager', 'store')->name('manager.menu.store');
     Route::get('/edit-menu/{menu}/manager', 'edit')->name('manager.menu.edit');
     Route::put('/menu/{menu}/manager', 'update')->name('manager.menu.update');
     Route::patch('/menu/{menu}/status/manager', 'toggle')->name('manager.menu.toggle');
     Route::delete('/menu/{menu}/manager', 'destroy')->name('manager.menu.destroy');
+});
+
+Route::controller(ResepController::class)->group(function () {
+    Route::get('/kelola-resep/manager', 'index')->name('manager.kelola-resep');
+    Route::get('/tambah-resep/manager', 'create')->name('manager.tambah-resep');
+    Route::post('/resep/manager', 'store')->name('manager.resep.store');
+    Route::delete('/resep/{recipe}/manager', 'destroy')->name('manager.resep.destroy');
 });
 
 Route::controller(LaporanController::class)->group(function () {
