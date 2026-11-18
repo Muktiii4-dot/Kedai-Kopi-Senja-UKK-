@@ -15,7 +15,6 @@ class Recipe extends Model
         'id_menu',
         'id_bahan',
         'jumlah_bahan',
-        'nama_resep',
     ];
 
     public function Menu()

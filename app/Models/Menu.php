@@ -33,7 +33,7 @@ class Menu extends Model
     public function ingredients()
     {
         return $this->belongsToMany(Ingredient::class, 'recipes', 'id_menu', 'id_bahan')
-        ->withPivot('jumlah_bahan', 'nama_resep')->withTimestamps();
+        ->withPivot('jumlah_bahan')->withTimestamps();
     }
 
     public function porsiTersedia()

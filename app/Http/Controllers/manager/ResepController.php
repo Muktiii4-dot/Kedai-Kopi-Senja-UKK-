@@ -56,7 +56,7 @@ class ResepController extends Controller
             'id_menu'          => ['required', 'exists:menus,id'],
             'bahan'            => ['required', 'array', 'min:1'],
             'bahan.*.id_bahan' => ['required', 'distinct', 'exists:ingredients,id'],
-            'bahan.*.jumlah'   => ['required', 'numeric', 'gt:0', 'max:99999999'],
+            'bahan.*.jumlah' => ['required', 'numeric', 'gt:0', 'max:999999.99'],
         ], [
             'bahan.required'            => 'Tambahkan minimal satu bahan.',
             'bahan.min'                 => 'Tambahkan minimal satu bahan.',
@@ -72,7 +72,6 @@ class ResepController extends Controller
         foreach ($request->bahan as $row) {
             $data[$row['id_bahan']] = [
                 'jumlah_bahan' => $row['jumlah'],
-                'nama_resep'   => $menu->nama_menu,
             ];
         }
 

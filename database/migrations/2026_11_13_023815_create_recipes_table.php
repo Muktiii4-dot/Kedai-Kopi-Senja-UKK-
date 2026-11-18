@@ -16,7 +16,7 @@ return new class extends Migration
             $table->foreignId('id_menu')->constrained('menus')->onDelete('cascade');
             $table->foreignId('id_bahan')->constrained('ingredients')->onDelete('cascade');
             $table->decimal('jumlah_bahan', 8,2);
-            $table->string('nama_resep');
+            $table->unique(['id_menu', 'id_bahan']);
             $table->timestamps();
         });
     }

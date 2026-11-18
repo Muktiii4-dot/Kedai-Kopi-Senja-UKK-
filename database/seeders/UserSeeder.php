@@ -17,14 +17,14 @@ class UserSeeder extends Seeder
             'name'=> 'Manager',
             'email'=> 'managerkedai@senja.com',
             'password'=> Hash::make('manager123'),
-            'role'=> 'manager'
+            'role'=> 'Manager'
         ]);
 
         User::create([
             'name'=> 'Kasir',
             'email'=> 'kasirkedai@senja.com',
             'password'=> Hash::make('kasir123'),
-            'role'=> 'kasir'
+            'role'=> 'Kasir'
         ]);
     }
 }

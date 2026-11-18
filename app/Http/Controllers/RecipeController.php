@@ -14,7 +14,7 @@ class RecipeController extends Controller
             'id_menu' => 'required|exists:menus,id',
             'bahan' => 'required|array|min:1',
             'bahan.*.id_bahan' => 'required|exists:ingredients,id',
-            'bahan.*.jumlah' => 'required|numeric|gt:0',
+            'bahan.*.jumlah' => 'required', 'numeric', 'gt:0', 'max:999999.99',
         ]);
 
         $menu = Menu::findOrFail($request->id_menu);
@@ -23,7 +23,6 @@ class RecipeController extends Controller
         foreach ($request->bahan as $row) {
             $data[$row['id_bahan']] = [
                 'jumlah_bahan' => $row['jumlah'],
-                'nama_resep' => $menu->nama_menu,
             ];
         }
 

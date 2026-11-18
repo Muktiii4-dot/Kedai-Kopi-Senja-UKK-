@@ -28,6 +28,6 @@ class Ingredient extends Model
     public function menus()
     {
         return $this->belongsToMany(Menu::class, 'recipes', 'id_bahan', 'id_menu')
-        ->withpivot('jumlah_bahan', 'nama_resep')->withTimestamps();
+        ->withpivot('jumlah_bahan')->withTimestamps();
     }
 }

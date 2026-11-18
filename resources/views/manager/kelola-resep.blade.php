@@ -104,8 +104,20 @@
                     <select
                         id="pilihMenu"
                         class="w-full rounded-lg border border-[#DEBBA5] bg-white px-3 py-2.5 text-xs outline-none transition focus:border-[#6E402E]"
+                        onchange="window.location.href = this.value
+                            ? '{{ url('/kelola-resep/manager') }}?menu=' + this.value
+                            : '{{ url('/kelola-resep/manager') }}'"
                     >
                         <option value="">Pilih menu</option>
+
+                        @foreach ($menus as $menu)
+                            <option
+                                value="{{ $menu->id }}"
+                                @selected(request('menu') == $menu->id)
+                            >
+                                {{ $menu->nama_menu }}
+                            </option>
+                        @endforeach
                     </select>
 
                     <p class="mt-2 text-[10px] text-[#8B7770]">
@@ -150,7 +162,81 @@
                                 </tr>
                             </thead>
                             <tbody id="komposisiBody" class="divide-y divide-[#DEBBA5]/50 text-[10px]">
+                                @if (!$menuDipilih)
+                                    <tr>
+                                        <td colspan="5" class="px-4 py-8 text-center text-[#8B7770]">
+                                            Silakan pilih menu terlebih dahulu.
+                                        </td>
+                                    </tr>
 
+                                @elseif ($menuDipilih->recipes->isEmpty())
+                                    <tr>
+                                        <td colspan="5" class="px-4 py-8 text-center text-[#8B7770]">
+                                            Belum ada komposisi bahan untuk menu ini.
+                                            <a href="{{ route('manager.tambah-resep', ['menu' => $menuDipilih->id]) }}"
+                                            class="ml-1 font-semibold text-[#6E402E] hover:underline">
+                                                Tambahkan sekarang
+                                            </a>
+                                        </td>
+                                    </tr>
+
+                                @else
+                                    @foreach ($menuDipilih->recipes as $recipe)
+                                        <tr class="hover:bg-[#F8F3ED] transition">
+
+                                            {{-- Nama Bahan --}}
+                                            <td class="px-4 py-3 font-semibold text-[#6E402E]">
+                                                {{ $recipe->ingredient->nama_bahan }}
+                                            </td>
+
+                                            {{-- Takaran --}}
+                                            <td class="px-4 py-3 text-[#6E402E]">
+                                                {{ number_format((float) $recipe->jumlah_bahan, 2, ',', '.') }}
+                                            </td>
+
+                                            {{-- Satuan --}}
+                                            <td class="px-4 py-3 text-[#8B7770]">
+                                                {{ $recipe->ingredient->satuan_dasar }}
+                                            </td>
+
+                                            {{-- Harga Bahan --}}
+                                            <td class="px-4 py-3 font-medium text-[#6E402E]">
+                                                Rp{{ number_format(
+                                                    (float) $recipe->jumlah_bahan *
+                                                    (float) $recipe->ingredient->harga_satuan,
+                                                    0, ',', '.'
+                                                ) }}
+                                            </td>
+
+                                            {{-- Aksi --}}
+                                            <td class="px-4 py-3">
+                                                <div class="flex items-center gap-2">
+
+                                                    <a href="{{ route('manager.tambah-resep', ['menu' => $menuDipilih->id]) }}"
+                                                    class="font-semibold text-[#6E402E] hover:underline">
+                                                        Edit
+                                                    </a>
+
+                                                    <form
+                                                        action="{{ route('manager.resep.destroy', $recipe->id) }}"
+                                                        method="POST"
+                                                        onsubmit="return confirm('Apakah kamu yakin ingin menghapus bahan ini dari resep?')"
+                                                    >
+                                                        @csrf
+                                                        @method('DELETE')
+
+                                                        <button type="submit"
+                                                            class="font-semibold text-red-600 hover:text-red-800">
+                                                            Hapus
+                                                        </button>
+                                                    </form>
+
+                                                </div>
+                                            </td>
+
+                                        </tr>
+                                    @endforeach
+                                @endif
                             </tbody>
                         </table>
                     </div>

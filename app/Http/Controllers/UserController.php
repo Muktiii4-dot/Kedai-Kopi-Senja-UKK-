@@ -21,30 +21,31 @@ class UserController extends Controller
     public function login(Request $request)
     {
         $validated = $request->validate([
-            'email' => 'required|email',
-            'password' => 'required',
-        ], [
-            'email.required' => 'Email Wajib Diisi',
-            'email.email' => 'Email Tidak Valid',
-            'password.required' => 'Password Wajib Diisi',
+            'email' => ['required', 'email'],
+            'password' => ['required'],
+            'tipe_login' => ['required', 'in:manager,kasir'],
         ]);
 
+        $role = $validated['tipe_login'] === 'manager'
+            ? 'Manager'
+            : 'Kasir';
+
         if (Auth::attempt([
-            'email' => $request->email,
-            'password' => $request->password,
-            'role' => $request->tipe_login,
+            'email' => $validated['email'],
+            'password' => $validated['password'],
+            'role' => $role,
         ])) {
             $request->session()->regenerate();
 
-            if ($request->tipe_login === 'kasir'){
-                return redirect()->route('kasir.input-pesanan');
-            } elseif ($request->tipe_login === 'manager') {
+            if ($role === 'Manager') {
                 return redirect()->route('manager.laporan');
             }
+
+            return redirect()->route('kasir.input-pesanan');
         }
 
         return back()->withErrors([
-            'email' => 'Email atau Password salah',
+            'email' => 'Email atau password salah, atau akun tidak memiliki hak akses yang sesuai.',
         ])->onlyInput('email');
     }
 

@@ -14,12 +14,13 @@ Route::get('/', function () {
 
 // Route Login & Logout User //
 Route::get('/login/kasir', [UserController::class, 'showKasirLoginForm'])
-    ->name('login');
+    ->name('login.kasir');
 Route::post('/login/kasir', [UserController::class, 'login'])
     ->name('login.kasir.submit');
 
+
 Route::get('/login/manager', [UserController::class, 'showManagerLoginForm'])
-    ->name('login');
+    ->name('login.manager');
 Route::post('/login/manager', [UserController::class, 'login'])
     ->name('login.manager.submit');
 

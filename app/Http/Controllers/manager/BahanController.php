@@ -68,7 +68,7 @@ class BahanController extends Controller
         ], [], self::NAMA_FIELD);
 
         if ($data['satuan_dasar'] !== $ingredient->satuan_dasar && $ingredient->recipes()->exists()) {
-            return back()->withInput()->withError([
+            return back()->withInput()->withErrors([
                 'satuan_dasar' => 'Satuan tidak bisa diubah karena bahan sedang digunakan di resep.'
             ]);
         }
