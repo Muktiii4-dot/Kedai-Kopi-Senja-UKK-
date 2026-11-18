@@ -4,91 +4,117 @@ namespace App\Http\Controllers\manager;
 
 use App\Http\Controllers\Controller;
 use App\Models\Ingredient;
-use App\Models\Menu;
 use App\Models\Recipe;
+use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Http\Request;
+use Illuminate\Support\Collection as SupportCollection;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Validation\Rule;
 
 class ResepController extends Controller
 {
-    public function index(Request $request)
+    public function index()
     {
-        $menus = Menu::withCount('recipes')->orderBy('nama_menu')->get();
+        $recipes = Recipe::with(['ingredients', 'menus'])
+            ->withCount('menus')
+            ->orderBy('nama_resep')
+            ->get();
 
-        $menuDipilih = $request->filled('menu')
-            ? Menu::with('recipes.ingredient')->find($request->menu)
-            : null;
-
-        $hpp = $menuDipilih
-            ? $menuDipilih->recipes->sum(fn ($r) => (float) $r->jumlah_bahan * (float) $r->ingredient->harga_satuan)
-            : 0;
-
-        $margin        = $menuDipilih ? (float) $menuDipilih->harga - $hpp : 0;
-        $persenMargin  = ($menuDipilih && $menuDipilih->harga > 0)
-            ? round($margin / (float) $menuDipilih->harga * 100, 1)
-            : 0;
-
-        return view('manager.kelola-resep',
-            compact('menus', 'menuDipilih', 'hpp', 'margin', 'persenMargin'));
+        return view('manager.kelola-resep', compact('recipes'));
     }
 
-    public function create(Request $request)
+    public function create()
     {
-        $menu = $request->filled('menu')
-            ? Menu::with('recipes')->findOrFail($request->menu)
-            : null;
+        $recipe = null;
+        $ingredients = Ingredient::orderBy('nama_bahan')->get();
+        $ingredientOptions = $this->ingredientOptions($ingredients);
+        $selectedIngredients = [];
 
-        $menusTanpaResep = $menu ? collect() : Menu::doesntHave('recipes')->orderBy('nama_menu')->get();
-
-        $bahanOpsi = Ingredient::orderBy('nama_bahan')->get()
-            ->map(fn ($b) => ['id' => $b->id, 'nama' => $b->nama_bahan, 'satuan' => $b->satuan_dasar])
-            ->values();
-
-        $barisAwal = $menu
-            ? $menu->recipes->map(fn ($r) => ['id_bahan' => $r->id_bahan, 'jumlah' => (float) $r->jumlah_bahan])->values()
-            : collect();
-
-        return view('manager.tambah-resep', compact('menu', 'menusTanpaResep', 'bahanOpsi', 'barisAwal'));
+        return view('manager.tambah-resep', compact('recipe', 'ingredients', 'ingredientOptions', 'selectedIngredients'));
     }
 
     public function store(Request $request)
     {
-        $request->validate([
-            'id_menu'          => ['required', 'exists:menus,id'],
-            'bahan'            => ['required', 'array', 'min:1'],
+        $data = $this->validateRecipe($request);
+
+        DB::transaction(function () use ($data) {
+            $recipe = Recipe::create(['nama_resep' => $data['nama_resep']]);
+            $recipe->ingredients()->sync($this->ingredientsForSync($data['bahan']));
+        });
+
+        return redirect()->route('manager.kelola-resep')->with('success', "Resep {$data['nama_resep']} berhasil ditambahkan.");
+    }
+
+    public function edit(Recipe $recipe)
+    {
+        $recipe->load('ingredients');
+        $ingredients = Ingredient::orderBy('nama_bahan')->get();
+        $ingredientOptions = $this->ingredientOptions($ingredients);
+        $selectedIngredients = $recipe->ingredients->mapWithKeys(
+            fn (Ingredient $ingredient) => [$ingredient->id => (float) $ingredient->pivot->jumlah_bahan]
+        )->all();
+
+        return view('manager.tambah-resep', compact('recipe', 'ingredients', 'ingredientOptions', 'selectedIngredients'));
+    }
+
+    public function update(Request $request, Recipe $recipe)
+    {
+        $data = $this->validateRecipe($request, $recipe);
+
+        DB::transaction(function () use ($data, $recipe) {
+            $recipe->update(['nama_resep' => $data['nama_resep']]);
+            $recipe->ingredients()->sync($this->ingredientsForSync($data['bahan']));
+        });
+
+        return redirect()->route('manager.kelola-resep')->with('success', "Resep {$recipe->nama_resep} berhasil diperbarui.");
+    }
+
+    public function destroy(Recipe $recipe)
+    {
+        if ($recipe->menus()->exists()) {
+            return back()->with('error', "Resep {$recipe->nama_resep} masih digunakan menu dan tidak dapat dihapus.");
+        }
+
+        $recipe->delete();
+
+        return redirect()->route('manager.kelola-resep')->with('success', "Resep {$recipe->nama_resep} berhasil dihapus.");
+    }
+
+    private function validateRecipe(Request $request, ?Recipe $recipe = null): array
+    {
+        return $request->validate([
+            'nama_resep' => ['required', 'string', 'max:100', Rule::unique('recipes', 'nama_resep')->ignore($recipe?->id)],
+            'bahan' => ['required', 'array', 'min:1'],
             'bahan.*.id_bahan' => ['required', 'distinct', 'exists:ingredients,id'],
             'bahan.*.jumlah' => ['required', 'numeric', 'gt:0', 'max:999999.99'],
         ], [
-            'bahan.required'            => 'Tambahkan minimal satu bahan.',
-            'bahan.min'                 => 'Tambahkan minimal satu bahan.',
+            'bahan.required' => 'Tambahkan minimal satu bahan.',
+            'bahan.min' => 'Tambahkan minimal satu bahan.',
             'bahan.*.id_bahan.required' => 'Pilih bahan pada setiap baris.',
             'bahan.*.id_bahan.distinct' => 'Satu bahan tidak boleh dipakai dua kali dalam satu resep.',
-            'bahan.*.jumlah.required'   => 'Isi takaran pada setiap baris.',
-            'bahan.*.jumlah.gt'         => 'Takaran harus lebih dari 0.',
+            'bahan.*.jumlah.required' => 'Isi takaran pada setiap baris.',
+            'bahan.*.jumlah.gt' => 'Takaran harus lebih dari 0.',
         ]);
+    }
 
-        $menu = Menu::findOrFail($request->id_menu);
-
+    private function ingredientsForSync(array $rows): array
+    {
         $data = [];
-        foreach ($request->bahan as $row) {
+        foreach ($rows as $row) {
             $data[$row['id_bahan']] = [
                 'jumlah_bahan' => $row['jumlah'],
             ];
         }
 
-        $menu->ingredients()->sync($data);
-
-        return redirect()->route('manager.kelola-resep', ['menu' => $menu->id])
-            ->with('success', "Resep {$menu->nama_menu} berhasil disimpan.");
+        return $data;
     }
 
-    public function destroy(Recipe $recipe)
+    private function ingredientOptions(Collection $ingredients): SupportCollection
     {
-        $idMenu = $recipe->id_menu;
-        $nama   = $recipe->ingredient?->nama_bahan ?? 'Bahan';
-
-        $recipe->delete();
-
-        return redirect()->route('manager.kelola-resep', ['menu' => $idMenu])
-            ->with('success', "{$nama} dihapus dari resep.");
+        return $ingredients->map(fn (Ingredient $ingredient) => [
+            'id' => $ingredient->id,
+            'name' => $ingredient->nama_bahan,
+            'unit' => $ingredient->satuan_dasar,
+        ])->values();
     }
 }

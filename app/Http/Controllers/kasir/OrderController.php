@@ -3,10 +3,10 @@
 namespace App\Http\Controllers\kasir;
 
 use App\Http\Controllers\Controller;
-use Illuminate\Http\Request;
 use App\models\Ingredient;
 use App\Models\Menu;
 use App\models\Order;
+use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
 use Illuminate\Validation\ValidationException;
@@ -29,22 +29,22 @@ class OrderController extends Controller
                 ->groupBy('id_menu')
                 ->map(fn ($rows) => (int) $rows->sum('jumlah'));
 
-            $menus = Menu::with('recipes')->whereIn('id', $qty->keys())->get()->keyBy('id');
+            $menus = Menu::with('recipe.ingredients')->whereIn('id', $qty->keys())->get()->keyBy('id');
 
             foreach ($menus as $menu) {
                 if (! $menu->tersedia) {
                     throw ValidationException::withMessages(['items' => "Menu{$menu->nama_menu} Tidak dapat dipesan!"]);
                 }
-                if ($menu->recipes->isEmpty()){
+                if (! $menu->recipe || $menu->recipe->ingredients->isEmpty()) {
                     throw ValidationException::withMessages(['items' => "menu {$menu->nama_menu} Belum Memiliki resep!"]);
                 }
             }
 
             $kebutuhan = [];
             foreach ($menus as $menu) {
-                foreach ($menu->recipes as $r) {
-                    $kebutuhan[$r->id_bahan] = ($kebutuhan[$r->id_bahan] ?? 0)
-                        + ((float) $r->jumlah_bahan * $qty[$menu->id]);
+                foreach ($menu->recipe->ingredients as $ingredient) {
+                    $kebutuhan[$ingredient->id] = ($kebutuhan[$ingredient->id] ?? 0)
+                        + ((float) $ingredient->pivot->jumlah_bahan * $qty[$menu->id]);
                 }
             }
 
@@ -56,8 +56,8 @@ class OrderController extends Controller
                 $b = $bahan[$id];
                 if ((float) $b->stok < $butuh) {
                     $kurang[] = "Pesanan tidak dapat diproses karena stok {$b->nama_bahan} tidak mencukupi."
-                                . "Dibutuhkan {$butuh} {$b->satuan_dasar}, sedangkan stok tersedia"
-                                . (float) $b->stok . "{$b->satuan_dasar}.";
+                                ."Dibutuhkan {$butuh} {$b->satuan_dasar}, sedangkan stok tersedia"
+                                .(float) $b->stok."{$b->satuan_dasar}.";
                 }
             }
             if ($kurang) {
@@ -71,7 +71,7 @@ class OrderController extends Controller
             $order = Order::create([
                 'id_pelanggan' => null,
                 'id_kasir' => $request->user()->id,
-                'nomor_order' => 'ORD-' . now()->format('ymd') . '-' . Str::upper(Str::random(5)),
+                'nomor_order' => 'ORD-'.now()->format('ymd').'-'.Str::upper(Str::random(5)),
                 'nomor_meja' => $data['nomor_meja'] ?? null,
                 'jenis_pesanan' => $data['jenis_pesanan'],
                 'metode_pembayaran' => $data['metode_pembayaran'],

@@ -6,24 +6,24 @@ use Illuminate\Database\Eloquent\Model;
 
 class Recipe extends Model
 {
-    /**
-     * fillable
-     * 
-     * @var array
-     */
-    protected $fillable = [
-        'id_menu',
-        'id_bahan',
-        'jumlah_bahan',
-    ];
+    protected $fillable = ['nama_resep'];
 
-    public function Menu()
+    public function menus()
     {
-        return $this->belongsTo(menu::class, 'id_menu');
+        return $this->hasMany(Menu::class, 'id_resep');
     }
 
-    public function ingredient()
+    public function ingredients()
     {
-        return $this->belongsTo(Ingredient::class, 'id_bahan');
+        return $this->belongsToMany(Ingredient::class, 'recipe_ingredients', 'id_resep', 'id_bahan')
+            ->withPivot('jumlah_bahan')
+            ->withTimestamps();
+    }
+
+    public function hpp(): float
+    {
+        return (float) $this->ingredients->sum(
+            fn (Ingredient $ingredient) => (float) $ingredient->pivot->jumlah_bahan * (float) $ingredient->harga_satuan
+        );
     }
 }

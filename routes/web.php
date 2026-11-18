@@ -60,6 +60,8 @@ Route::controller(ResepController::class)->group(function () {
     Route::get('/kelola-resep/manager', 'index')->name('manager.kelola-resep');
     Route::get('/tambah-resep/manager', 'create')->name('manager.tambah-resep');
     Route::post('/resep/manager', 'store')->name('manager.resep.store');
+    Route::get('/edit-resep/{recipe}/manager', 'edit')->name('manager.resep.edit');
+    Route::put('/resep/{recipe}/manager', 'update')->name('manager.resep.update');
     Route::delete('/resep/{recipe}/manager', 'destroy')->name('manager.resep.destroy');
 });
 

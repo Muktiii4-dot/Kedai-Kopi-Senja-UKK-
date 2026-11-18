@@ -5,7 +5,10 @@ namespace App\Http\Controllers\manager;
 use App\Http\Controllers\Controller;
 use App\Models\Categori;
 use App\Models\Menu;
+use App\Models\Recipe;
+use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Http\Request;
+use Illuminate\Support\Collection as SupportCollection;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
 use Illuminate\Validation\Rule;
@@ -13,16 +16,16 @@ use Illuminate\Validation\Rule;
 class MenuController extends Controller
 {
     private const NAMA_FIELD = [
+        'id_resep' => 'resep',
         'id_kategori' => 'kategori',
-        'nama_menu'   => 'nama menu',
-        'harga'       => 'harga',
-        'tersedia'    => 'status',
-        'deskripsi'   => 'deskripsi',
+        'nama_menu' => 'nama menu',
+        'harga' => 'harga',
+        'deskripsi' => 'deskripsi',
     ];
 
     public function index()
     {
-        $menus      = Menu::with(['kategori', 'recipes.ingredient'])->orderBy('nama_menu')->get();
+        $menus = Menu::with(['kategori', 'recipe.ingredients'])->orderBy('nama_menu')->get();
         $categories = Categori::orderBy('nama_kategori')->get();
 
         return view('manager.kelola-menu', compact('menus', 'categories'));
@@ -31,33 +34,37 @@ class MenuController extends Controller
     public function create()
     {
         $categories = Categori::orderBy('nama_kategori')->get();
+        $recipes = Recipe::with('ingredients')->orderBy('nama_resep')->get();
+        $recipeOptions = $this->recipeOptions($recipes);
 
-        return view('manager.tambah-menu', compact('categories'));
+        return view('manager.tambah-menu', compact('categories', 'recipes', 'recipeOptions'));
     }
 
     public function store(Request $request)
     {
-        $data         = $this->validasi($request);
+        $data = $this->validasi($request);
         $data['slug'] = $this->buatSlug($data['nama_menu']);
+        $data['tersedia'] = true;
 
         Menu::create($data);
 
         return redirect()->route('manager.kelola-menu')
-            ->with('success', "Menu {$data['nama_menu']} berhasil ditambahkan. Lanjutkan dengan mengisi resepnya.");
+            ->with('success', "Menu {$data['nama_menu']} berhasil ditambahkan.");
     }
 
     public function edit(Menu $menu)
     {
         $categories = Categori::orderBy('nama_kategori')->get();
+        $recipes = Recipe::with('ingredients')->orderBy('nama_resep')->get();
+        $recipeOptions = $this->recipeOptions($recipes);
 
-        return view('manager.tambah-menu', compact('menu', 'categories'));
+        return view('manager.tambah-menu', compact('menu', 'categories', 'recipes', 'recipeOptions'));
     }
 
     public function update(Request $request, Menu $menu)
     {
         $data = $this->validasi($request, $menu);
 
-        // slug hanya dibuat ulang kalau nama berubah
         if ($data['nama_menu'] !== $menu->nama_menu) {
             $data['slug'] = $this->buatSlug($data['nama_menu'], $menu->id);
         }
@@ -73,7 +80,7 @@ class MenuController extends Controller
     {
         $menu->update(['tersedia' => ! $menu->tersedia]);
 
-        return back()->with('success', "Menu {$menu->nama_menu} sekarang " . ($menu->tersedia ? 'aktif' : 'nonaktif') . '.');
+        return back()->with('success', "Menu {$menu->nama_menu} sekarang ".($menu->tersedia ? 'aktif' : 'nonaktif').'.');
     }
 
     public function destroy(Menu $menu)
@@ -83,10 +90,7 @@ class MenuController extends Controller
                 "Menu {$menu->nama_menu} sudah pernah dipesan sehingga tidak bisa dihapus. Nonaktifkan saja agar tidak tampil di kasir.");
         }
 
-        DB::transaction(function () use ($menu) {
-            $menu->recipes()->delete();   // resep milik menu ini ikut dihapus
-            $menu->delete();
-        });
+        DB::transaction(fn () => $menu->delete());
 
         return redirect()->route('manager.kelola-menu')->with('success', 'Menu berhasil dihapus.');
     }
@@ -96,12 +100,12 @@ class MenuController extends Controller
         $request->merge(['nama_menu' => Str::squish((string) $request->nama_menu)]);
 
         return $request->validate([
+            'id_resep' => ['required', 'exists:recipes,id'],
             'id_kategori' => ['required', 'exists:categories,id'],
-            'nama_menu'   => ['required', 'string', 'max:100',
-                                Rule::unique('menus', 'nama_menu')->ignore($menu?->id)],
-            'harga'       => ['required', 'numeric', 'gt:0', 'max:9999999999'],
-            'tersedia'    => ['required', 'boolean'],
-            'deskripsi'   => ['nullable', 'string', 'max:500'],
+            'nama_menu' => ['required', 'string', 'max:100',
+                Rule::unique('menus', 'nama_menu')->ignore($menu?->id)],
+            'harga' => ['required', 'numeric', 'gt:0', 'max:9999999999'],
+            'deskripsi' => ['nullable', 'string', 'max:500'],
         ], [], self::NAMA_FIELD);
     }
 
@@ -109,15 +113,23 @@ class MenuController extends Controller
     private function buatSlug(string $nama, ?int $ignoreId = null): string
     {
         $dasar = Str::slug($nama) ?: 'menu';
-        $slug  = $dasar;
-        $i     = 2;
+        $slug = $dasar;
+        $i = 2;
 
         while (Menu::where('slug', $slug)
             ->when($ignoreId, fn ($q) => $q->where('id', '!=', $ignoreId))
             ->exists()) {
-            $slug = $dasar . '-' . $i++;
+            $slug = $dasar.'-'.$i++;
         }
 
         return $slug;
+    }
+
+    private function recipeOptions(Collection $recipes): SupportCollection
+    {
+        return $recipes->map(fn (Recipe $recipe) => [
+            'id' => $recipe->id,
+            'hpp' => $recipe->hpp(),
+        ])->values();
     }
 }

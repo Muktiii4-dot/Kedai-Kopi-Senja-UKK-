@@ -8,11 +8,12 @@ class Menu extends Model
 {
     /**
      * fillable
-     * 
+     *
      * @var array
      */
     protected $fillable = [
         'id_kategori',
+        'id_resep',
         'nama_menu',
         'slug',
         'deskripsi',
@@ -25,26 +26,22 @@ class Menu extends Model
         return $this->belongsTo(Categori::class, 'id_kategori');
     }
 
-    public function recipes()
+    public function recipe()
     {
-        return $this->hasMany(Recipe::class, 'id_menu');
-    }
-
-    public function ingredients()
-    {
-        return $this->belongsToMany(Ingredient::class, 'recipes', 'id_menu', 'id_bahan')
-        ->withPivot('jumlah_bahan')->withTimestamps();
+        return $this->belongsTo(Recipe::class, 'id_resep');
     }
 
     public function porsiTersedia()
     {
-        if ($this->recipes->isEmpty()) {
+        if (! $this->recipe || $this->recipe->ingredients->isEmpty()) {
             return 0;
         }
 
-        return (int) $this->recipes->map(fn ($r) => 
-        $r->jumlah_bahan > 0 ? floor ($r->ingredient->stok / $r->jumlah_bahan): PHP_INT_MAX)
-        ->min();
+        return (int) $this->recipe->ingredients->map(
+            fn (Ingredient $ingredient) => $ingredient->pivot->jumlah_bahan > 0
+                ? floor($ingredient->stok / $ingredient->pivot->jumlah_bahan)
+                : PHP_INT_MAX
+        )->min();
     }
 
     public function orderDetails()
@@ -54,7 +51,6 @@ class Menu extends Model
 
     public function hpp()
     {
-        return (float) $this->recipes
-        ->sum(fn ($r) => $r->jumlah_bahan * $r->ingredient->harga_satuan);
+        return $this->recipe?->hpp() ?? 0.0;
     }
 }

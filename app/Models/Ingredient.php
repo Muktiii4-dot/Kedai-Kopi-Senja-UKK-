@@ -8,7 +8,7 @@ class Ingredient extends Model
 {
     /**
      * fillable
-     * 
+     *
      * @var array
      */
     protected $fillable = [
@@ -22,12 +22,8 @@ class Ingredient extends Model
 
     public function recipes()
     {
-        return $this->hasMany(Recipe::class, 'id_bahan');
-    }
-
-    public function menus()
-    {
-        return $this->belongsToMany(Menu::class, 'recipes', 'id_bahan', 'id_menu')
-        ->withpivot('jumlah_bahan')->withTimestamps();
+        return $this->belongsToMany(Recipe::class, 'recipe_ingredients', 'id_bahan', 'id_resep')
+            ->withPivot('jumlah_bahan')
+            ->withTimestamps();
     }
 }
