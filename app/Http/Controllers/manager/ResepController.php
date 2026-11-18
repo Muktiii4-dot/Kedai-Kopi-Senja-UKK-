@@ -15,7 +15,7 @@ class ResepController extends Controller
 {
     public function index()
     {
-        $recipes = Recipe::with(['ingredients', 'menus'])
+        $recipes = Recipe::with('ingredients')
             ->withCount('menus')
             ->orderBy('nama_resep')
             ->get();
