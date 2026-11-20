@@ -23,8 +23,8 @@ class BahanController extends Controller
 
     public function index()
     {
-        $ingredients = Ingredient::orderBy('nama_bahan')->get();
-        $totalBahan = $ingredients->count();
+        $ingredients = Ingredient::orderBy('nama_bahan', 'asc')->get();
+        $totalBahan = Ingredient::count();
         $stokMenipis = Ingredient::whereColumn('stok', '<=', 'stok_minimum')->count();
 
         return view('manager.kelola-bahan', compact('ingredients', 'totalBahan', 'stokMenipis'));

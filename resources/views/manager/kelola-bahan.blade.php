@@ -89,7 +89,7 @@
         <section class="mb-5 grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-4">
             <div class="rounded-xl border border-[#DEBBA5]/80 bg-white/75 p-4">
                 <p class="text-[10px] font-medium text-[#6E402E]/60">Total Jenis Bahan</p>
-
+                <p class="text-2xl font-semibold text-[#6E402E]">{{ $totalBahan }}</p>
                 <div class="mt-2 flex items-center justify-between">
                     <div>
                         <p class="mt-0.5 text-[9px] text-[#6E402E]/50">Terdaftar</p>
@@ -99,10 +99,10 @@
 
             <div class="rounded-xl border border-[#DEBBA5]/80 bg-white/75 p-4">
                 <p class="text-[10px] font-medium text-[#6E402E]/60">Stok Menipis</p>
-
+                <p class="text-2xl font-semibold text-[#6E402E]">{{ $stokMenipis }}</p>
                 <div class="mt-2 flex items-center justify-between">
                     <div>
-                        
+                        <p class="mt-0.5 text-[9px] text-[#6E402E]/50">Terdaftar</p>
                     </div>
                 </div>
             </div>
@@ -153,24 +153,79 @@
                         </button>
                     </div>
                 </div>
+            </div>
 
-                <div class="overflow-x-auto">
-                    <table class="w-full min-w-[900px] text-left">
-                        <thead class="bg-[#6E402E]/10">
-                            <tr class="text-[10px] font-semibold text-[#6E402E]/75">
-                                <th class="px-4 py-3">Bahan</th>
-                                <th class="px-3 py-3">Stok</th>
-                                <th class="px-3 py-3">harga Beli</th>
-                                <th class="px-3 py-3">Terakhir Masuk</th>
-                                <th class="px-3 py-3">Status</th>
-                                <th class="px-3 py-3 text-center">Aksi</th>
+            <div class="overflow-x-auto">
+                <table class="w-full min-w-[900px] text-left">
+                    <thead class="bg-[#6E402E]/10">
+                        <tr class="text-[10px] font-semibold text-[#6E402E]/75">
+                            <th class="px-4 py-3">Bahan</th>
+                            <th class="px-3 py-3">Stok</th>
+                            <th class="px-3 py-3">Stok Minimum</th>
+                            <th class="px-3 py-3">Harga Satuan</th>
+                            <th class="px-3 py-3 text-center">Aksi</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @forelse ($ingredients as $ingredient)
+                            <tr>
+                                <td class="px-4 py-3">{{ $ingredient->nama_bahan }}</td>
+                                <td class="px-4 py-3">{{ $ingredient->stok }}</td>
+                                <td class="px-4 py-3">{{ $ingredient->stok_minimum }}</td>
+                                <td class="px-4 py-3">Rp {{ number_format($ingredient->harga_satuan, 0, ',', '.') }}</td>
+                                <td class="px-4 py-3 text-center">
+                                <div class="flex items-center justify-center gap-2">
+                                    <a href="{{ route('manager.bahan.edit', $ingredient->id) }}"
+                                    class="inline-flex items-center gap-1 rounded-lg bg-[#6E402E] px-3 py-2 text-xs font-medium text-white hover:bg-[#543020] transition">
+                                        <svg xmlns="http://www.w3.org/2000/svg"
+                                            width="14" height="14"
+                                            viewBox="0 0 24 24"
+                                            fill="none"
+                                            stroke="currentColor"
+                                            stroke-width="2"
+                                            stroke-linecap="round"
+                                            stroke-linejoin="round">
+                                            <path d="M12 20h9"/>
+                                            <path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L8 18l-4 1 1-4Z"/>
+                                        </svg>
+                                        Edit
+                                    </a>
+
+                                    <form action="{{ route('manager.bahan.destroy', $ingredient->id) }}"
+                                        method="POST"
+                                        onsubmit="return confirm('Apakah kamu yakin ingin menghapus bahan ini?')">
+
+                                        @csrf
+                                        @method('DELETE')
+
+                                        <button type="submit"
+                                                class="inline-flex items-center gap-1 rounded-lg border border-red-300 bg-red-50 px-3 py-2 text-xs font-medium text-red-600 hover:bg-red-100 transition">
+                                            <svg xmlns="http://www.w3.org/2000/svg"
+                                                width="14" height="14"
+                                                viewBox="0 0 24 24"
+                                                fill="none"
+                                                stroke="currentColor"
+                                                stroke-width="2"
+                                                stroke-linecap="round"
+                                                stroke-linejoin="round">
+                                                <path d="M3 6h18"/>
+                                                <path d="M8 6V4h8v2"/>
+                                                <path d="m19 6-1 14H6L5 6"/>
+                                                <path d="M10 11v6"/>
+                                                <path d="M14 11v6"/>
+                                            </svg>
+                                            Hapus
+                                        </button>
+                                    </form>
+                                </div>
                             </tr>
-                        </thead>
-                        <tbody>
-                            
-                        </tbody>
-                    </table>
-                </div>
+                        @empty
+                            <tr>
+                                <td colspan="5" class="px-4 py-6 text-center text-gray-500">Belum ada data bahan</td>
+                            </tr>
+                        @endforelse
+                    </tbody>
+                </table>
             </div>
         </section>
     </main>
