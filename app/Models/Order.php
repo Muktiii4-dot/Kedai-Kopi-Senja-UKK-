@@ -16,6 +16,7 @@ class Order extends Model
         'id_kasir',
         'nomor_order',
         'nomor_meja',
+        'jenis_pesanan',
         'metode_pembayaran',
         'status',
         'subtotal',

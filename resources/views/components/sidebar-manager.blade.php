@@ -10,6 +10,7 @@
             </span>
 
         </div>
+        
         <nav class="p-3 space-y-1.5 mt-1">
             <a href="{{ route('manager.laporan') }}"
                 class="flex items-center gap-3 px-3.5 py-2.5 rounded-lg font-semibold text-sm transition-all duration-200

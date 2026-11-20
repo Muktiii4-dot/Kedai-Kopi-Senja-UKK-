@@ -54,10 +54,6 @@
                                 </th>
 
                                 <th class="px-4 py-3">
-                                    HPP / Porsi
-                                </th>
-
-                                <th class="px-4 py-3">
                                     Dipakai Menu
                                 </th>
 
