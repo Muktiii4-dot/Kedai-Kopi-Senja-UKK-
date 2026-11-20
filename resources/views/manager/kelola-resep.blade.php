@@ -10,92 +10,13 @@
 
 <body class="bg-white">
     <div class="flex h-screen w-full overflow-hidden">
-        <aside class="w-64 shrink-0 bg-[#F3E9E1] border-r border-[#DEBBA5]/70 rounded-r-2xl flex flex-col justify-between z-10">
-            <div>
-                <div class="p-5 border-b border-[#DEBBA5]/60 flex items-center gap-3">
-                    <div class="w-10 h-10 rounded-lg bg-[#DEBBA5]/50 border border-[#6E402E]/20 flex items-center justify-center shrink-0">
-                        <img src="" alt="">
-                    </div>
 
-                    <span class="font-semibold text-base tracking-tight text-[#6E402E]">
-                        Kedai Kopi Senja
-                    </span>
-                </div>
-
-                <nav class="p-3 space-y-1.5 mt-1">
-
-                    <a href="{{ route('manager.laporan') }}"
-                        class="flex items-center gap-3 px-3.5 py-2.5 rounded-lg text-[#6E402E]/80 hover:bg-[#DEBBA5]/40 hover:text-[#6E402E] font-medium text-sm transition">
-                        <span>Laporan</span>
-                    </a>
-
-                    <a href="{{ route('manager.kelola-bahan') }}"
-                        class="flex items-center gap-3 px-3.5 py-2.5 rounded-lg text-[#6E402E]/80 hover:bg-[#DEBBA5]/40 hover:text-[#6E402E] font-medium text-sm transition">
-                        <span>Kelola Bahan</span>
-                    </a>
-
-                    <a href="{{ route('manager.kelola-menu') }}"
-                        class="flex items-center gap-3 px-3.5 py-2.5 rounded-lg text-[#6E402E]/80 hover:bg-[#DEBBA5]/40 hover:text-[#6E402E] font-medium text-sm transition">
-                        <span>Kelola Menu</span>
-                    </a>
-
-                    <a href="{{ route('manager.kelola-resep') }}"
-                        class="flex items-center gap-3 px-3.5 py-2.5 rounded-lg bg-[#6E402E] text-[#F8F3ED] font-medium text-sm shadow-sm">
-                        <span>Kelola Resep</span>
-                    </a>
-
-                    <a href="{{ route('manager.pengaturan') }}"
-                        class="flex items-center gap-3 px-3.5 py-2.5 rounded-lg text-[#6E402E]/80 hover:bg-[#DEBBA5]/40 hover:text-[#6E402E] font-medium text-sm transition">
-                        <span>Pengaturan</span>
-                    </a>
-
-                </nav>
-            </div>
-
-            <div class="p-4 border-t border-[#DEBBA5]/60 flex items-center justify-between gap-2">
-
-                <div class="flex items-center gap-2.5 min-w-0">
-                    <div class="w-9 h-9 rounded-full bg-[#F8F3ED] border border-[#DEBBA5] flex items-center justify-center shrink-0 text-xs font-bold text-[#6E402E]">
-                        {{ substr(auth()->user()->name ?? 'M', 0, 1) }}
-                    </div>
-
-                    <div class="truncate">
-                        <p class="text-xs font-semibold text-[#6E402E] truncate">
-                            {{ auth()->user()->name ?? 'Nama Manager' }}
-                        </p>
-
-                        <p class="text-[11px] text-[#6E402E]/65 truncate">
-                            {{ auth()->user()->email ?? 'manager@email.com' }}
-                        </p>
-                    </div>
-                </div>
-
-                <form method="POST" action="{{ route('logout') }}">
-                    @csrf
-
-                    <button type="submit"
-                        title="Keluar"
-                        class="p-2 rounded-lg bg-[#F8F3ED] border border-[#DEBBA5] hover:bg-[#DEBBA5]/40 text-[#6E402E] transition">
-                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round"
-                                d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"/>
-                        </svg>
-                    </button>
-                </form>
-
-            </div>
-        </aside>
+    <x-sidebar-manager />
 
         <main class="flex-1 min-w-0 h-screen overflow-y-auto bg-white p-6 sm:p-7">
             <div class="mb-6 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
                 <div>
-                    <h1 class="text-xl font-bold text-[#6E402E]">
-                        Kelola Resep
-                    </h1>
-
-                    <p class="mt-1 text-xs text-[#8B7770]">
-                        Kelola komposisi bahan dan resep untuk setiap menu.
-                    </p>
+                    <h1 class="text-xl font-bold tracking-tight">Kelola Resep</h1>
                 </div>
 
                 <a href="{{ route('manager.tambah-resep') }}"

@@ -12,7 +12,7 @@ class KategoriSeeder extends Seeder
      */
     public function run(): void
     {
-        foreach (['Kopi', 'Non Kopi', 'Makanan'] as $nama) {
+        foreach (['Minuman', 'Makanan'] as $nama) {
             Categori::updateOrCreate(['nama_kategori' => $nama]);
         }
     }

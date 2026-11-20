@@ -49,6 +49,11 @@ class UserController extends Controller
         ])->onlyInput('email');
     }
 
+    public function pengaturanManager()
+    {
+        return view('manager.pengaturan');
+    }
+
     public function logout(Request $request)
     {
         $role = Auth::user()->role ?? null;
