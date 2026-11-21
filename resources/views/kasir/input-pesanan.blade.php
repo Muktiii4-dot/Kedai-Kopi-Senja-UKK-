@@ -21,6 +21,13 @@
             </div>
         </div>
 
+        @if ($errors-.any())
+            <div class="mb-4 rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-xs text-red-700">
+                <ul class="list-inside list-disc">@foreach ($errors->all() as $error)<li>{{ $error }}</li>@endforeach</ul>
+                <p class="mt-2 font-semibold">Draft keranjang dipertahankan. Periksa stok atau data pesanan lalu coba kembali.</p>
+            </div>
+        @endif
+
         <div class="flex items-center gap-2.5 mb-5 flex-wrap">
             <button
                 type="button"
@@ -78,7 +85,7 @@
                             Menu tidak ditemukan.
                         </p>
                         <p class="mt-1 text-xs text-earthy/60">
-                            Coba pilih kategori lain atau gunakan kata kunci berbeda.
+                            Silahkan pilih kategori lain atau gunakan kata kunci berbeda.
                         </p>
                     </div>
                 </template>
@@ -107,7 +114,7 @@
             <div class="flex-1 overflow-y-auto divide-y divide-dashed divide-wood">
                 <template x-if="cart.length === 0">
                     <div class="py-12 text-center text-xs text-earthy/50">
-                        Belum ada menu dipilih.
+                        Belum ada menu yang dipilih.
                     </div>
                 </template>
 

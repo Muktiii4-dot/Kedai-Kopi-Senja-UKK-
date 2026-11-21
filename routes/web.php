@@ -33,6 +33,8 @@ Route::controller(OrderController::class)->group(function () {
     Route::get('/input-pesanan/kasir', 'inputPesanan')->name('kasir.input-pesanan');
     Route::post('/simpan-pesanan/kasir', 'store')->name('kasir.simpan-pesanan');
     Route::get('/list-pesanan/kasir', 'listpesanan')->name('kasir.list-pesanan');
+    Route::get('/pesanan/{order}', [OrderController::class, 'show'])->name('kasir.pesanan.show');
+    Route::patch('/pesanan/{order}/status', [OrderController::class, 'updateStatus'])->name('kasir.pesanan.status');
 });
 
 

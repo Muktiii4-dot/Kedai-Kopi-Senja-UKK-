@@ -39,4 +39,9 @@ class Order extends Model
     {
         return $this->hasMany(OrderDetail::class, 'id_order');
     }
+
+    public function ingredientUsages()
+    {
+        return $this->hasMany(OrderIngredientUsage::class, 'id_order');
+    }
 }

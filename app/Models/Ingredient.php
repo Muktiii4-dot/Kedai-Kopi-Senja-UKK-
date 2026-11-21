@@ -26,4 +26,14 @@ class Ingredient extends Model
             ->withPivot('jumlah_bahan')
             ->withTimestamps();
     }
+
+    public function orderUsages()
+    {
+        return $this->hasMany(OrderIngredientUsage::class, 'id_bahan');
+    }
+
+    public function purchaseDetails()
+    {
+        return $this->hasMany(PurchaseDetail::class, 'id_bahan');
+    }
 }

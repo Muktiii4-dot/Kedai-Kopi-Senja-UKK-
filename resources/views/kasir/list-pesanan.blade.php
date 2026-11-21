@@ -67,6 +67,7 @@
                             <th class="px-6 py-3">Pembayaran</th>
                             <th class="px-6 py-3">Status</th>
                             <th class="px-6 py-3">Total Harga</th>
+                            <th class="px-6 py-3">Aksi</th>
                         </tr>
                     </thead>
 
@@ -74,19 +75,9 @@
                         @forelse ($orders as $order)
                             <tr
                                 class="bg-white border-b border-earthy/20 hover:bg-earthy/10 transition"
-                                x-show="
-                                    (
-                                        '{{ strtolower($order->nomor_order) }}'.includes(search.toLowerCase())
-                                        ||
-                                        '{{ $order->nomor_meja }}'.includes(search.toLowerCase())
-                                    )
-                                    &&
-                                    (
-                                        statusFilter === 'Semua'
-                                        ||
-                                        statusFilter === '{{ $order->status }}'
-                                    )
-                                "
+                                data-search-key="{{ strtolower($order->nomor_order) }} {{ $order->nomor_meja }}"
+                                data-status="{{ $order->status }}"
+                                x-show="($el.dataset.searchKey || '').includes(search.toLowerCase()) && (statusFilter === 'Semua' || statusFilter === $el.dataset.status)"
                             >
                                 <td class="px-6 py-4">
                                     {{ $orders->firstItem() + $loop->index }}
@@ -118,10 +109,13 @@
                                 <td class="px-6 py-4 font-semibold">
                                     Rp {{ number_format($order->total, 0, ',', '.') }}
                                 </td>
+                                <td class="px-6 py-4">
+                                    <a href="{{ route('kasir.pesanan.show', $order) }}" class="rounded-lg bg-earthy px-3 py-2 text-xs font-semibold text-white hover:bg-[#543020]">Detail</a>
+                                </td>
                             </tr>
                         @empty
                             <tr>
-                                <td colspan="6" class="px-6 py-10 text-center text-sm text-earthy/60">
+                                <td colspan="7" class="px-6 py-10 text-center text-sm text-earthy/60">
                                     Belum ada pesanan.
                                 </td>
                             </tr>
@@ -145,5 +139,8 @@
     </main>
 
     </div>
+    @if (session('success'))
+        <script>sessionStorage.removeItem('kasir-order-draft');</script>
+    @endif
 </body>
 </html>
