@@ -41,7 +41,9 @@ class UserController extends Controller
             'tipe_login' => ['required', 'in:manager,kasir'],
         ]);
 
-        $role = $validated['tipe_login'] === 'manager' ? 'Manager' : 'Kasir';
+        $role = $validated['tipe_login'] === 'manager'
+            ? 'Manager'
+            : 'Kasir';
 
         if (! Auth::attempt([
             'email' => $validated['email'],
@@ -95,8 +97,9 @@ class UserController extends Controller
             'password' => $data['password'],
             'role' => 'Pelanggan',
         ])) {
-            return back()->withErrors(['no_hp' => 'Nomor telepon atau password salah.'])
-                ->onlyInput('no_hp');
+            return back()->withErrors([
+                'no_hp' => 'Nomor telepon atau password salah.',
+            ])->onlyInput('no_hp');
         }
 
         $request->session()->regenerate();
@@ -124,51 +127,86 @@ class UserController extends Controller
 
     public function pengaturanManager(): View
     {
-        return view('manager.pengaturan');
+        abort_unless(Auth::user()?->role === 'Manager', 403);
+
+        return view('manager.ubah-password-manager');
     }
 
     public function pengaturanKasir(): View
     {
-        return view('kasir.pengaturan');
+        abort_unless(Auth::user()?->role === 'Kasir', 403);
+
+        return view('kasir.ubah-password-kasir');
     }
 
     public function updatePassword(Request $request): RedirectResponse
     {
-        $data = $request->validate([
-            'password_lama' => ['required', 'string'],
-            'password_baru' => ['required', 'confirmed', Password::min(8)],
-        ]);
-
         $user = $request->user();
 
+        abort_unless(
+            $user && in_array($user->role, ['Manager', 'Kasir', 'Pelanggan']),
+            403
+        );
+
+        $data = $request->validate([
+            'password_lama' => ['required', 'string'],
+            'password_baru' => [
+                'required',
+                'confirmed',
+                Password::min(8),
+            ],
+        ], [
+            'password_lama.required' => 'Password sekarang wajib diisi.',
+            'password_baru.required' => 'Password baru wajib diisi.',
+            'password_baru.confirmed' => 'Konfirmasi password baru tidak cocok.',
+        ]);
+
+        // Memeriksa password lama
         if (! Hash::check($data['password_lama'], $user->password)) {
-            return back()->withErrors(['password_lama' => 'Password saat ini tidak sesuai.']);
+            return back()
+                ->withErrors([
+                    'password_lama' => 'Password sekarang tidak sesuai.',
+                ]);
         }
 
+        // Menyimpan password baru
         $user->update([
             'password' => $data['password_baru'],
             'wajib_ganti_password' => false,
         ]);
 
+        // Menghapus token API pelanggan lama
         if ($user->role === 'Pelanggan') {
             $user->customerApiTokens()->delete();
 
-            return redirect()->route('customer.menu')
+            return redirect()
+                ->route('customer.menu')
                 ->with('success', 'Password berhasil diperbarui.');
         }
 
-        return back()->with('success', 'Password berhasil diperbarui.');
+        // Kembali ke halaman pengaturan Manager/Kasir
+        return back()->with(
+            'success',
+            'Password berhasil diperbarui.'
+        );
     }
 
     public function resetPasswordKasir(): View
     {
-        $customers = User::where('role', 'Pelanggan')->orderBy('name')->paginate(15);
+        abort_unless(Auth::user()?->role === 'Kasir', 403);
+
+        $customers = User::where('role', 'Pelanggan')
+            ->orderBy('name')
+            ->paginate(15);
 
         return view('kasir.reset-password', compact('customers'));
     }
 
+
     public function resetCustomerPassword(User $customer): RedirectResponse
     {
+        abort_unless(Auth::user()?->role === 'Kasir', 403);
+
         abort_unless($customer->role === 'Pelanggan', 404);
 
         $temporaryPassword = Str::password(12);
@@ -190,6 +228,7 @@ class UserController extends Controller
         $role = Auth::user()->role ?? null;
 
         Auth::logout();
+
         $request->session()->invalidate();
         $request->session()->regenerateToken();
 

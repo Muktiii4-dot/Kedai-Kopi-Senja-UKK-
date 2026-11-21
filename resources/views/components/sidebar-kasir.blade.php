@@ -40,7 +40,7 @@
                 {{ request()->routeIs('kasir.pengaturan*')
                     ? 'bg-[#6E402E] text-white shadow-md border border-[#593323]'
                     : 'text-[#6E402E] hover:bg-[#DEBBA5]/50 hover:text-[#593323]' }}">
-                <span>Pengaturan</span>
+                <span>Ubah Password</span>
             </a>
         </nav>
     </div>

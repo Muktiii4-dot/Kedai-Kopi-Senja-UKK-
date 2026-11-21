@@ -37,11 +37,11 @@ Route::controller(OrderController::class)->group(function () {
     Route::patch('/pesanan/{order}/status', 'updateStatus')->name('kasir.pesanan.status');
 });
 
-Route::controller(UserController::class)->group(function () {
-    Route::get('/pengaturan', [UserController::class, 'pengaturanKasir'])->name('kasir.pengaturan');
-    Route::post('/pengaturan/password', [UserController::class, 'updatePassword'])->name('kasir.password.update');
-    Route::get('/reset-password-pelanggan', [UserController::class, 'resetPasswordKasir'])->name('kasir.reset-password');
-    Route::post('/reset-password-pelanggan/{customer}', [UserController::class, 'resetCustomerPassword'])->name('kasir.reset-password.customer');
+Route::middleware(['auth', 'role:Kasir'])->controller(UserController::class)->group(function () {
+    Route::get('/pengaturan', 'pengaturanKasir')->name('kasir.pengaturan');
+    Route::post('/pengaturan/password', 'updatePassword')->name('kasir.password.update');
+    Route::get('/reset-password-pelanggan', 'resetPasswordKasir')->name('kasir.reset-password');
+    Route::post('/reset-password-pelanggan/{customer}', 'resetCustomerPassword')->name('kasir.reset-password.customer');
 });
 
 // Route manager //
@@ -77,10 +77,7 @@ Route::controller(LaporanController::class)->group(function () {
     Route::get('/laporan/manager', 'index')->name('manager.laporan');
 });
 
-
-// Route Pengaturan //
-Route::controller(UserController::class)->group(function () {
-    Route::get('/pengaturan/kasir', 'pengaturanKasir')->name('kasir.pengaturan');
+Route::middleware(['auth', 'role:Manager'])->controller(UserController::class)->group(function () {
     Route::get('/pengaturan/manager', 'pengaturanManager')->name('manager.pengaturan');
-    Route::get('/reset-password/kasir', 'resetPasswordKasir')->name('kasir.reset-password');
+    Route::post('/pengaturan/manager/password', 'updatePassword')->name('manager.password.update');
 });

@@ -49,7 +49,7 @@
                 {{ request()->routeIs('manager.pengaturan*')
                     ? 'bg-[#6E402E] text-white shadow-md border border-[#593323]'
                     : 'text-[#6E402E] hover:bg-[#DEBBA5]/50 hover:text-[#593323]' }}">
-                Pengaturan
+                Ubah Password
             </a>
         </nav>
     </div>
