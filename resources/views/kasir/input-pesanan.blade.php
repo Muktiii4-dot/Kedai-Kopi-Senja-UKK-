@@ -21,7 +21,7 @@
             </div>
         </div>
 
-        @if ($errors-.any())
+        @if ($errors->any())
             <div class="mb-4 rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-xs text-red-700">
                 <ul class="list-inside list-disc">@foreach ($errors->all() as $error)<li>{{ $error }}</li>@endforeach</ul>
                 <p class="mt-2 font-semibold">Draft keranjang dipertahankan. Periksa stok atau data pesanan lalu coba kembali.</p>

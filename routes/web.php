@@ -33,10 +33,16 @@ Route::controller(OrderController::class)->group(function () {
     Route::get('/input-pesanan/kasir', 'inputPesanan')->name('kasir.input-pesanan');
     Route::post('/simpan-pesanan/kasir', 'store')->name('kasir.simpan-pesanan');
     Route::get('/list-pesanan/kasir', 'listpesanan')->name('kasir.list-pesanan');
-    Route::get('/pesanan/{order}', [OrderController::class, 'show'])->name('kasir.pesanan.show');
-    Route::patch('/pesanan/{order}/status', [OrderController::class, 'updateStatus'])->name('kasir.pesanan.status');
+    Route::get('/pesanan/{order}', 'show')->name('kasir.pesanan.show');
+    Route::patch('/pesanan/{order}/status', 'updateStatus')->name('kasir.pesanan.status');
 });
 
+Route::controller(UserController::class)->group(function () {
+    Route::get('/pengaturan', [UserController::class, 'pengaturanKasir'])->name('kasir.pengaturan');
+    Route::post('/pengaturan/password', [UserController::class, 'updatePassword'])->name('kasir.password.update');
+    Route::get('/reset-password-pelanggan', [UserController::class, 'resetPasswordKasir'])->name('kasir.reset-password');
+    Route::post('/reset-password-pelanggan/{customer}', [UserController::class, 'resetCustomerPassword'])->name('kasir.reset-password.customer');
+});
 
 // Route manager //
 Route::controller(BahanController::class)->group(function () {
