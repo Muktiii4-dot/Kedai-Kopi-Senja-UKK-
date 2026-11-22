@@ -14,6 +14,7 @@ class Menu extends Model
     protected $fillable = [
         'id_kategori',
         'id_resep',
+        'kode_menu',
         'nama_menu',
         'slug',
         'deskripsi',

@@ -25,7 +25,10 @@ class MenuController extends Controller
 
     public function index()
     {
-        $menus = Menu::with(['kategori', 'recipe.ingredients'])->orderBy('nama_menu')->get();
+        $menus = Menu::with(['kategori', 'recipe.ingredients'])
+            ->orderBy('nama_menu')
+            ->paginate(10);
+
         $categories = Categori::orderBy('nama_kategori')->get();
 
         return view('manager.kelola-menu', compact('menus', 'categories'));

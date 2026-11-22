@@ -9,6 +9,7 @@ use App\Models\Menu;
 use App\Models\Recipe;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Schema;
 use Illuminate\Support\Str;
 
 class ImportController extends Controller
@@ -39,7 +40,7 @@ class ImportController extends Controller
                 ]), 0);
 
                 $price = $this->number($this->get($row, [
-                    'harga', 'harga_satuan', 'harga_beli', 'price'
+                    'harga', 'harga_satuan', 'harga_per_satuan', 'harga_beli', 'price'
                 ]), 0);
 
                 $minimum = $this->number($this->get($row, [
@@ -132,20 +133,42 @@ class ImportController extends Controller
                     'deskripsi', 'description'
                 ]);
 
+                $kode = strtoupper($this->get($row, [
+                    'kode', 'kode_menu'
+                ]));
+
                 if (!$name || $price <= 0 || !$categoryName) {
                     $skipped++;
                     $errors[] = 'Baris '.($i+2).': nama menu, kategori, atau harga tidak valid.';
                     continue;
                 }
 
-                if (
-                    Menu::whereRaw(
-                        'LOWER(TRIM(nama_menu)) = ?',
-                        [mb_strtolower(trim($name))]
-                    )->exists()
-                ) {
+                $existing = Menu::whereRaw(
+                    'LOWER(TRIM(nama_menu)) = ?',
+                    [mb_strtolower(trim($name))]
+                )->first();
+
+                if ($existing) {
+                    // Menu lama yang belum punya kode: lengkapi kodenya
+                    // supaya import resep bisa mencocokkan menu.
+                    if (
+                        $kode !== '' &&
+                        !$existing->kode_menu &&
+                        !Menu::where('kode_menu', $kode)->exists()
+                    ) {
+                        $existing->forceFill(['kode_menu' => $kode])->save();
+                        $errors[] = 'Baris '.($i+2).': menu "'.$name.'" sudah ada, kode diperbarui menjadi '.$kode.'.';
+                    } else {
+                        $errors[] = 'Baris '.($i+2).': menu "'.$name.'" sudah ada.';
+                    }
+
                     $skipped++;
-                    $errors[] = 'Baris '.($i+2).': menu "'.$name.'" sudah ada.';
+                    continue;
+                }
+
+                if ($kode !== '' && Menu::where('kode_menu', $kode)->exists()) {
+                    $skipped++;
+                    $errors[] = 'Baris '.($i+2).': kode menu '.$kode.' sudah dipakai menu lain.';
                     continue;
                 }
 
@@ -161,14 +184,16 @@ class ImportController extends Controller
                     $slug = $base.'-'.$n++;
                 }
 
-                Menu::create([
+                // forceFill: kode_menu tersimpan walau belum ada di $fillable
+                (new Menu)->forceFill([
                     'id_kategori' => $category->id,
+                    'kode_menu' => $kode !== '' ? $kode : null,
                     'nama_menu' => Str::squish($name),
                     'slug' => $slug,
                     'deskripsi' => $desc,
                     'harga' => $price,
                     'tersedia' => true
-                ]);
+                ])->save();
 
                 $created++;
             }
@@ -189,12 +214,34 @@ class ImportController extends Controller
         ]);
 
         $rows = $this->rows($request->file('csv'));
+
+        // ---- Diagnosa (ditampilkan di laporan bila tidak ada yang berhasil)
+        $hasColumn = Schema::hasColumn('menus', 'kode_menu');
+        $menuList = $hasColumn
+            ? Menu::orderBy('id')->get(['id', 'kode_menu', 'nama_menu'])
+            : Menu::orderBy('id')->get(['id', 'nama_menu']);
+
+        $diagnosa = 'DIAGNOSA - database: '.DB::connection()->getDatabaseName()
+            .' | kolom kode_menu: '.($hasColumn ? 'ada' : 'TIDAK ADA')
+            .' | jumlah menu: '.$menuList->count()
+            .($hasColumn
+                ? ' | menu yang punya kode: '.$menuList->whereNotNull('kode_menu')->count()
+                : '')
+            .' | daftar menu: '
+            .($menuList->isEmpty()
+                ? '(kosong)'
+                : $menuList->map(fn ($m) => '['.($hasColumn ? ($m->kode_menu ?? 'NULL') : '-').'] '.$m->nama_menu)->implode(', '));
+
         $created = 0;
         $skipped = 0;
         $errors = [];
 
         DB::transaction(function () use ($rows, &$created, &$skipped, &$errors) {
             foreach ($rows as $i => $row) {
+                $menuCode = strtoupper($this->get($row, [
+                    'kode_menu', 'kode'
+                ]));
+
                 $menuName = $this->get($row, [
                     'nama_menu', 'menu', 'menu_name'
                 ]);
@@ -207,23 +254,55 @@ class ImportController extends Controller
                     'jumlah_bahan', 'jumlah', 'takaran', 'quantity'
                 ]), 0);
 
-                $menu = Menu::whereRaw(
-                    'LOWER(TRIM(nama_menu)) = ?',
-                    [mb_strtolower(trim($menuName))]
-                )->first();
+                $unit = strtolower($this->get($row, [
+                    'satuan', 'unit'
+                ]));
 
-                $ingredient = Ingredient::whereRaw(
-                    'LOWER(TRIM(nama_bahan)) = ?',
-                    [mb_strtolower(trim($ingredientName))]
-                )->first();
+                // 1) cocokkan lewat kode menu (MNU-001), 2) lewat nama menu
+                $menu = null;
 
-                if (!$ingredient && $ingredientName !== '') {
-                    $ingredient = $this->fuzzyIngredient($ingredientName);
+                if ($menuCode !== '') {
+                    $menu = Menu::where('kode_menu', $menuCode)->first();
                 }
 
-                if (!$menu || !$ingredient || $amount <= 0) {
+                if (!$menu && $menuName !== '') {
+                    $menu = Menu::whereRaw(
+                        'LOWER(TRIM(nama_menu)) = ?',
+                        [mb_strtolower(trim($menuName))]
+                    )->first();
+                }
+
+                $ingredient = null;
+
+                if ($ingredientName !== '') {
+                    $ingredient = Ingredient::whereRaw(
+                        'LOWER(TRIM(nama_bahan)) = ?',
+                        [mb_strtolower(trim($ingredientName))]
+                    )->first();
+
+                    if (!$ingredient) {
+                        $ingredient = $this->fuzzyIngredient($ingredientName);
+                    }
+                }
+
+                // Samakan takaran dengan satuan dasar bahan (kg -> g, l -> ml)
+                if ($ingredient && in_array($unit, ['kg', 'l', 'liter'])) {
+                    $amount *= 1000;
+                }
+
+                $reason = null;
+
+                if (!$menu) {
+                    $reason = 'menu "'.($menuCode ?: $menuName).'" tidak ditemukan';
+                } elseif (!$ingredient) {
+                    $reason = 'bahan "'.$ingredientName.'" tidak ditemukan';
+                } elseif ($amount <= 0) {
+                    $reason = 'takaran tidak valid';
+                }
+
+                if ($reason) {
                     $skipped++;
-                    $errors[] = 'Baris '.($i+2).': menu/bahan tidak ditemukan atau jumlah tidak valid (baris dilewati).';
+                    $errors[] = 'Baris '.($i+2).': '.$reason.' (baris dilewati).';
                     continue;
                 }
 
@@ -256,6 +335,25 @@ class ImportController extends Controller
                 $created++;
             }
         });
+
+        if ($created === 0 && $skipped > 0) {
+            // Penyebab paling umum: menu ada tetapi kode_menu belum tersimpan
+            // (menu diimpor sebelum fitur kode ada). Beri satu pesan jelas.
+            if ($hasColumn && $menuList->whereNotNull('kode_menu')->isEmpty() && $menuList->isNotEmpty()) {
+                $errors = [
+                    'PENYEBAB: menu sudah ada di database, tetapi belum punya kode (MNU-001, dst). '
+                    .'Solusi: buka Kelola Menu, impor ulang menu.csv (kode akan dilengkapi otomatis), '
+                    .'lalu impor resep.csv lagi.',
+                ];
+            } elseif ($menuList->isEmpty()) {
+                $errors = [
+                    'PENYEBAB: belum ada menu di database. Impor menu.csv di Kelola Menu terlebih dahulu, '
+                    .'baru impor resep.csv.',
+                ];
+            }
+
+            array_unshift($errors, $diagnosa);
+        }
 
         return back()->with('import_report', [
             'title' => 'Import Resep',

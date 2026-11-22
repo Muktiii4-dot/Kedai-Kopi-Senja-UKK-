@@ -15,10 +15,11 @@ class ResepController extends Controller
 {
     public function index()
     {
-        $recipes = Recipe::with('ingredients')
+        $recipes = Recipe::with(['ingredients', 'menus'])
             ->withCount('menus')
             ->orderBy('nama_resep')
-            ->get();
+            ->paginate(10)
+            ->withQueryString();
 
         return view('manager.kelola-resep', compact('recipes'));
     }
