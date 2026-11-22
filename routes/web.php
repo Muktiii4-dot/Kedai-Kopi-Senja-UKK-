@@ -7,6 +7,7 @@ use App\Http\Controllers\manager\BahanController;
 use App\Http\Controllers\manager\LaporanController;
 use App\Http\Controllers\manager\MenuController;
 use App\Http\Controllers\manager\ResepController;
+use App\Http\Controllers\manager\ImportController;
 
 Route::get('/', function () {
     return view('welcome');
@@ -77,4 +78,9 @@ Route::middleware(['auth', 'role:Manager'])->group(function (): void {
 // Route manager untuk ubah password akun sendiri //
     Route::get('/pengaturan/manager', [UserController::class, 'pengaturanManager'])->name('manager.pengaturan');
     Route::post('/pengaturan/manager/password', [UserController::class, 'updatePassword'])->name('manager.password.update');
+
+// Import CSV bahan, menu, resep //
+    Route::post('/import/bahan/manager', [ImportController::class, 'bahan'])->name('manager.import.bahan');
+    Route::post('/import/menu/manager', [ImportController::class, 'menu'])->name('manager.import.menu');
+    Route::post('/import/resep/manager', [ImportController::class, 'resep'])->name('manager.import.resep');
 });

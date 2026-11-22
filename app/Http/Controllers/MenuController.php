@@ -14,7 +14,7 @@ class MenuController extends Controller
         $menus = Menu::with(['kategori', 'recipe.ingredients'])
             ->where('tersedia', true)
             ->orderby('nama_menu')
-            ->gat()
+            ->get()
             ->map(fn ($m) => [
                 'id' => $m->id,
                 'name' => $m->nama_menu,

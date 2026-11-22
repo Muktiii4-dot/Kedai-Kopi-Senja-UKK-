@@ -23,6 +23,14 @@
                     Catat Stok Masuk
                 </button>
 
+                @include('manager.import.report')
+
+                @include('manager.import.forms', [
+                    'action' => route('manager.import.bahan'),
+                    'label' => 'Bahan',
+                    'template' => 'bahan.csv'
+                ])
+
                 <a href="{{ route('manager.tambah-bahan') }}" class="flex item-center gap-2 rounded-lg border border-[#6E402E]/25 bg-white px-3.5 py-2.5 text-[10px] font-semibold text-[#6E402E] transition hover:bg-[#DEBBA5]/30">
                     <span class="text-lg leading-none">+</span>
                     Tambah Bahan

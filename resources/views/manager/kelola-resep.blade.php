@@ -19,6 +19,14 @@
                     <h1 class="text-xl font-bold tracking-tight">Kelola Resep</h1>
                 </div>
 
+                @include('manager.import.report')
+
+                @include('manager.import.forms', [
+                    'action' => route('manager.import.resep'),
+                    'label' => 'Resep',
+                    'template' => 'resep.csv'
+                ])
+
                 <a href="{{ route('manager.tambah-resep') }}"
                     class="inline-flex items-center justify-center gap-2 rounded-lg bg-[#6E402E] px-4 py-2.5 text-xs font-semibold text-white hover:bg-[#543020] transition">
                     <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">

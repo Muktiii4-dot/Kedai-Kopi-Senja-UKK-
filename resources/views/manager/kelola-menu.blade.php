@@ -35,6 +35,14 @@
                         >
                     </div>
 
+                    @include('manager.import.report')
+
+                    @include('manager.import.forms', [
+                        'action' => route('manager.import.menu'),
+                        'label' => 'Menu',
+                        'template' => 'menu.csv'
+                    ])
+
                     <a href="{{ route('manager.tambah-menu') }}" class="inline-flex items-center justify-center gap-2 rounded-lg bg-[#6E402E] px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-[#593323]">
                         <span class="text-lg leading-none">+</span>
                         Tambah Menu
