@@ -7,109 +7,109 @@
     <title>Kelola Resep | Kedai Kopi Senja</title>
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
-
-<body class="bg-white">
+<body class="bg-[#F8F3ED] text-[#6E402E]">
     <div class="flex h-screen w-full overflow-hidden">
+        <x-sidebar-manager />
 
-    <x-sidebar-manager />
+        <main class="flex min-h-screen min-w-0 flex-1 flex-col overflow-y-auto px-5 py-6 sm:px-7 lg:px-9">
 
-        <main class="flex-1 min-w-0 h-screen overflow-y-auto bg-white p-6 sm:p-7">
-            <div class="mb-6 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+            {{-- Header --}}
+            <header class="mb-6 flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
                 <div>
                     <h1 class="text-xl font-bold tracking-tight">Kelola Resep</h1>
+                    <p class="mt-1 text-xs text-[#6E402E]/55">
+                        Kelola komposisi bahan dan resep untuk setiap menu.
+                    </p>
                 </div>
 
-                @include('manager.import.report')
-
-                @include('manager.import.forms', [
-                    'action' => route('manager.import.resep'),
-                    'label' => 'Resep',
-                    'template' => 'resep.csv'
-                ])
-
                 <a href="{{ route('manager.tambah-resep') }}"
-                    class="inline-flex items-center justify-center gap-2 rounded-lg bg-[#6E402E] px-4 py-2.5 text-xs font-semibold text-white hover:bg-[#543020] transition">
-                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 5v14m-7-7h14"/>
-                    </svg>
+                    class="inline-flex items-center justify-center gap-2 rounded-lg bg-[#6E402E] px-4 py-2.5 text-xs font-semibold text-white transition hover:bg-[#543020]">
+                    <span class="text-base">+</span>
                     Tambah Resep
                 </a>
-            </div>
+            </header>
 
             @if(session('success'))
-                <div class="mb-4 rounded-lg border border-green-200 bg-green-50 px-4 py-3 text-sm text-green-700">
+                <div class="mb-4 rounded-xl border border-green-200 bg-green-50 px-4 py-3 text-xs text-green-700">
                     {{ session('success') }}
                 </div>
             @endif
 
             @if(session('error'))
-                <div class="mb-4 rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
+                <div class="mb-4 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-xs text-red-700">
                     {{ session('error') }}
                 </div>
             @endif
 
-            <div class="rounded-xl border border-[#DEBBA5]/80 bg-white p-3 shadow-sm">
+            {{-- Laporan import --}}
+            @include('manager.import.report')
+
+            {{-- Import CSV --}}
+            <section class="mb-5 rounded-xl border border-[#DEBBA5]/80 bg-white/75 p-4">
+                @include('manager.import.forms', [
+                    'action' => route('manager.import.resep'),
+                    'label' => 'Resep',
+                    'template' => 'resep.csv'
+                ])
+            </section>
+
+            {{-- Daftar resep --}}
+            <section class="overflow-hidden rounded-xl border border-[#DEBBA5]/80 bg-white/75">
+                <div class="border-b border-[#DEBBA5]/60 px-4 py-3">
+                    <h2 class="text-xs font-bold">Daftar Resep</h2>
+                    <p class="mt-1 text-[9px] text-[#6E402E]/50">
+                        Informasi komposisi bahan, HPP, dan menu yang menggunakan resep.
+                    </p>
+                </div>
+
                 <div class="overflow-x-auto">
                     <table class="w-full min-w-[900px] text-left">
-                        <thead class="bg-[#6E402E]/10">
-                            <tr class="text-[10px] font-semibold text-[#6E402E]/75">
-                                <th class="px-4 py-3">
-                                    Nama Resep
-                                </th>
-
-                                <th class="px-4 py-3">
-                                    Bahan
-                                </th>
-
-                                <th class="px-4 py-3">
-                                    Dipakai Menu
-                                </th>
-
-                                <th class="px-4 py-3 text-center">
-                                    Aksi
-                                </th>
+                        <thead class="bg-[#DEBBA5]/20">
+                            <tr class="text-[9px] font-semibold uppercase tracking-wide text-[#6E402E]/70">
+                                <th class="px-4 py-3">Nama Resep</th>
+                                <th class="px-4 py-3">Bahan</th>
+                                <th class="px-4 py-3">HPP</th>
+                                <th class="px-4 py-3">Dipakai Menu</th>
+                                <th class="px-4 py-3 text-center">Aksi</th>
                             </tr>
                         </thead>
 
-                        <tbody class="divide-y divide-[#DEBBA5]/40">
+                        <tbody class="divide-y divide-[#DEBBA5]/35 text-xs">
                             @forelse($recipes as $recipe)
-                                <tr class="hover:bg-[#F8F3ED]/60 transition align-top">
-                                    <td class="px-4 py-4">
-                                        <span class="font-semibold text-sm text-[#6E402E]">
-                                            {{ $recipe->nama_resep }}
-                                        </span>
+                                <tr class="align-top transition hover:bg-[#F8F3ED]/70">
+                                    <td class="px-4 py-4 font-semibold">
+                                        {{ $recipe->nama_resep }}
                                     </td>
 
-                                    <td class="px-4 py-4 text-xs text-[#6E402E]">
-                                        @foreach($recipe->ingredients as $ingredient)
+                                    <td class="px-4 py-4">
+                                        @forelse($recipe->ingredients as $ingredient)
                                             <div class="mb-1 last:mb-0">
                                                 <span class="font-medium">
                                                     {{ $ingredient->nama_bahan }}
                                                 </span>
-
-                                                <span class="text-[#8B7770]">
+                                                <span class="text-[10px] text-[#6E402E]/55">
                                                     — {{ number_format((float) $ingredient->pivot->jumlah_bahan, 2, ',', '.') }}
                                                     {{ $ingredient->satuan_dasar }}
                                                 </span>
                                             </div>
-                                        @endforeach
+                                        @empty
+                                            <span class="text-[#6E402E]/45">Belum ada bahan</span>
+                                        @endforelse
+                                    </td>
+
+                                    <td class="px-4 py-4 font-semibold">
+                                        Rp{{ number_format($recipe->hpp(), 0, ',', '.') }}
                                     </td>
 
                                     <td class="px-4 py-4">
-                                        <span class="text-sm font-medium text-[#6E402E]">
-                                            Rp{{ number_format($recipe->hpp(), 0, ',', '.') }}
-                                        </span>
-                                    </td>
-
-                                    <td class="px-4 py-4 text-xs text-[#6E402E]">
                                         @if($recipe->menus->isEmpty())
-                                            <span class="text-[#8B7770] italic">
+                                            <span class="text-[10px] italic text-[#6E402E]/45">
                                                 Belum digunakan
                                             </span>
                                         @else
-                                            <div class="flex flex-wrap gap-1.5">
+                                            <div class="flex max-w-xs flex-wrap gap-1.5">
                                                 @foreach($recipe->menus as $menu)
-                                                    <span class="inline-flex rounded-full bg-[#DEBBA5]/35 px-2.5 py-1 text-[10px] font-medium text-[#6E402E]">
+                                                    <span class="inline-flex rounded-full border border-[#DEBBA5]/70 bg-[#DEBBA5]/20 px-2.5 py-1 text-[10px] font-medium">
                                                         {{ $menu->nama_menu }}
                                                     </span>
                                                 @endforeach
@@ -120,11 +120,7 @@
                                     <td class="px-4 py-4">
                                         <div class="flex items-center justify-center gap-2">
                                             <a href="{{ route('manager.resep.edit', $recipe) }}"
-                                                class="inline-flex items-center gap-1 rounded-lg bg-[#6E402E] px-3 py-2 text-xs font-medium text-white hover:bg-[#543020] transition">
-                                                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                                                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 20h9"/>
-                                                    <path stroke-linecap="round" stroke-linejoin="round" d="M16.5 3.5a2.12 2.12 0 013 3L8 18l-4 1 1-4Z"/>
-                                                </svg>
+                                                class="rounded-lg bg-[#6E402E] px-3 py-2 text-[10px] font-semibold text-white transition hover:bg-[#543020]">
                                                 Edit
                                             </a>
 
@@ -134,14 +130,7 @@
                                                 @csrf
                                                 @method('DELETE')
                                                 <button type="submit"
-                                                    class="inline-flex items-center gap-1 rounded-lg border border-red-300 bg-red-50 px-3 py-2 text-xs font-medium text-red-600 hover:bg-red-100 transition">
-                                                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                                                        <path stroke-linecap="round" stroke-linejoin="round" d="M3 6h18"/>
-                                                        <path stroke-linecap="round" stroke-linejoin="round" d="M8 6V4h8v2"/>
-                                                        <path stroke-linecap="round" stroke-linejoin="round" d="m19 6-1 14H6L5 6"/>
-                                                        <path stroke-linecap="round" stroke-linejoin="round" d="M10 11v6"/>
-                                                        <path stroke-linecap="round" stroke-linejoin="round" d="M14 11v6"/>
-                                                    </svg>
+                                                    class="rounded-lg border border-red-200 bg-red-50 px-3 py-2 text-[10px] font-semibold text-red-600 transition hover:bg-red-100">
                                                     Hapus
                                                 </button>
                                             </form>
@@ -149,24 +138,19 @@
                                     </td>
                                 </tr>
                             @empty
-
                                 <tr>
                                     <td colspan="5" class="px-4 py-10 text-center">
-                                        <p class="text-sm font-medium text-[#6E402E]">
-                                            Belum ada resep.
-                                        </p>
-
-                                        <p class="mt-1 text-xs text-[#8B7770]">
-                                            Silakan tambahkan resep.
+                                        <p class="text-xs font-semibold">Belum ada resep.</p>
+                                        <p class="mt-1 text-[10px] text-[#6E402E]/50">
+                                            Silakan tambahkan resep untuk mulai mengelola komposisi bahan.
                                         </p>
                                     </td>
                                 </tr>
-
                             @endforelse
                         </tbody>
                     </table>
                 </div>
-            </div>
+            </section>
         </main>
     </div>
 </body>

@@ -1,129 +1,174 @@
+
 <!DOCTYPE html>
-<html lang="en">
+<html lang="id">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Kelola Menu | Kedai Kopi Senja</title>
-
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
-<body>
+<body class="bg-[#F8F3ED] text-[#6E402E]">
     <div class="flex h-screen w-full overflow-hidden">
+        <x-sidebar-manager />
 
-    <x-sidebar-manager />
+        <main class="flex min-h-screen min-w-0 flex-1 flex-col overflow-y-auto px-5 py-6 sm:px-7 lg:px-9">
 
-    <main class="flex min-w-0 flex-1 flex-col">
-
-            <header class="flex h-16 shrink-0 items-center justify-between bg-white px-6 lg:px-8">
+            {{-- Header --}}
+            <header class="mb-6 flex flex-col justify-between gap-4 xl:flex-row xl:items-center">
                 <div>
                     <h1 class="text-xl font-bold tracking-tight">Kelola Menu</h1>
+                    <p class="mt-1 text-xs text-[#6E402E]/55">
+                        Kelola daftar menu dan informasi harga jual kedai.
+                    </p>
                 </div>
+
+                <a href="{{ route('manager.tambah-menu') }}"
+                    class="inline-flex items-center justify-center gap-2 rounded-lg bg-[#6E402E] px-4 py-2.5 text-xs font-semibold text-white transition hover:bg-[#543020]">
+                    <span class="text-base">+</span>
+                    Tambah Menu
+                </a>
             </header>
 
-            <section class="flex-1 p-6 lg:p-8">
-                <div class="mb-5 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
-                    <div class="w-full sm:max-w-md">
-                        <label for="searchMenu" class="mb-2 block text-sm font-semibold text-[#6E402E]">
-                            Cari menu
-                        </label>
+            @include('manager.import.report')
 
+            {{-- Import CSV --}}
+            <section class="mb-5 rounded-xl border border-[#DEBBA5]/80 bg-white/75 p-4">
+                @include('manager.import.forms', [
+                    'action' => route('manager.import.menu'),
+                    'label' => 'Menu',
+                    'template' => 'menu.csv'
+                ])
+            </section>
+
+            {{-- Filter --}}
+            <section class="mb-5 rounded-xl border border-[#DEBBA5]/80 bg-white/75 p-4">
+                <div class="mb-3">
+                    <h2 class="text-xs font-bold">Pencarian dan Filter</h2>
+                    <p class="mt-1 text-[9px] text-[#6E402E]/50">
+                        Temukan menu berdasarkan nama, kategori, dan status.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 gap-3 lg:grid-cols-3">
+                    <div>
+                        <label for="searchMenu" class="mb-1.5 block text-[10px] font-semibold">
+                            Cari Menu
+                        </label>
                         <input
                             type="text"
                             id="searchMenu"
-                            placeholder="Nama menu..."
-                            class="w-full rounded-lg border border-[#DEBBA5] bg-white px-4 py-2.5 text-sm text-[#6E402E] outline-none transition placeholder:text-[#A58F84] focus:border-[#6E402E] focus:ring-2 focus:ring-[#6E402E]/10"
+                            placeholder="Masukkan nama menu..."
+                            class="w-full rounded-lg border border-[#DEBBA5] bg-white px-3 py-2.5 text-xs outline-none transition placeholder:text-[#6E402E]/40 focus:border-[#6E402E]"
                         >
                     </div>
 
-                    @include('manager.import.report')
-
-                    @include('manager.import.forms', [
-                        'action' => route('manager.import.menu'),
-                        'label' => 'Menu',
-                        'template' => 'menu.csv'
-                    ])
-
-                    <a href="{{ route('manager.tambah-menu') }}" class="inline-flex items-center justify-center gap-2 rounded-lg bg-[#6E402E] px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-[#593323]">
-                        <span class="text-lg leading-none">+</span>
-                        Tambah Menu
-                    </a>
-                </div>
-
-                <div class="mb-5 flex flex-col gap-4 sm:flex-row sm:items-center">
-                    <div class="flex flex-wrap items-center gap-2">
-                        <label for="filterKategori" class="text-sm font-semibold text-[#6E402E]">
+                    <div>
+                        <label for="filterKategori" class="mb-1.5 block text-[10px] font-semibold">
                             Kategori
                         </label>
-
-                        <select
-                            id="filterKategori"
-                            class="min-w-36 rounded-lg border border-[#DEBBA5] bg-white px-3 py-2 text-sm text-[#6E402E] outline-none focus:border-[#6E402E]"
-                        >
+                        <select id="filterKategori"
+                            class="w-full rounded-lg border border-[#DEBBA5] bg-white px-3 py-2.5 text-xs outline-none focus:border-[#6E402E]">
                             <option value="">Semua kategori</option>
                             @foreach($categories as $category)
-                                <option value="{{ $category->nama_kategori }}">{{ $category->nama_kategori }}</option>
+                                <option value="{{ $category->nama_kategori }}">
+                                    {{ $category->nama_kategori }}
+                                </option>
                             @endforeach
                         </select>
                     </div>
 
-                    <div class="flex flex-wrap items-center gap-2">
-                        <label for="filterStatus" class="text-sm font-semibold text-[#6E402E]">
+                    <div>
+                        <label for="filterStatus" class="mb-1.5 block text-[10px] font-semibold">
                             Status
                         </label>
-
-                        <select
-                            id="filterStatus"
-                            class="min-w-36 rounded-lg border border-[#DEBBA5] bg-white px-3 py-2 text-sm text-[#6E402E] outline-none focus:border-[#6E402E]"
-                        >
+                        <select id="filterStatus"
+                            class="w-full rounded-lg border border-[#DEBBA5] bg-white px-3 py-2.5 text-xs outline-none focus:border-[#6E402E]">
                             <option value="">Semua status</option>
                             <option value="aktif">Aktif</option>
                             <option value="nonaktif">Nonaktif</option>
                         </select>
                     </div>
                 </div>
+            </section>
 
-                <div class="w-full overflow-x-auto rounded-xl border border-[#DEBBA5]/80 bg-white shadow-sm">
+            {{-- Tabel --}}
+            <section class="overflow-hidden rounded-xl border border-[#DEBBA5]/80 bg-white/75">
+                <div class="border-b border-[#DEBBA5]/60 px-4 py-3">
+                    <h2 class="text-xs font-bold">Daftar Menu</h2>
+                    <p class="mt-1 text-[9px] text-[#6E402E]/50">
+                        Informasi harga, kategori, resep, dan status menu.
+                    </p>
+                </div>
+
+                <div class="overflow-x-auto">
                     <table class="w-full min-w-[850px] border-collapse text-left">
-                        <thead>
-                            <tr class="bg-[#DEBBA5]/45 text-xs font-bold text-[#6E402E]">
-                                <th class="px-5 py-4">Nama Menu</th>
-                                <th class="px-5 py-4">Kategori</th>
-                                <th class="px-5 py-4">Harga Jual</th>
-                                <th class="px-5 py-4">Status</th>
-                                <th class="px-5 py-4">Resep</th>
-                                <th class="px-5 py-4 text-center">Aksi</th>
+                        <thead class="bg-[#DEBBA5]/20">
+                            <tr class="text-[9px] font-semibold uppercase tracking-wide text-[#6E402E]/70">
+                                <th class="px-4 py-3">Nama Menu</th>
+                                <th class="px-4 py-3">Kategori</th>
+                                <th class="px-4 py-3">Harga Jual</th>
+                                <th class="px-4 py-3">Status</th>
+                                <th class="px-4 py-3">Resep</th>
+                                <th class="px-4 py-3 text-center">Aksi</th>
                             </tr>
                         </thead>
 
-                        <tbody>
+                        <tbody class="divide-y divide-[#DEBBA5]/35 text-xs">
                             @forelse($menus as $menu)
                                 @php
                                     $hpp = $menu->hpp();
                                     $margin = (float) $menu->harga - $hpp;
                                 @endphp
-                                <tr class="menu-row border-t border-[#DEBBA5]/50 text-sm"
+
+                                <tr class="menu-row transition hover:bg-[#F8F3ED]/70"
                                     data-nama="{{ strtolower($menu->nama_menu) }}"
                                     data-kategori="{{ $menu->kategori?->nama_kategori }}"
                                     data-status="{{ $menu->tersedia ? 'aktif' : 'nonaktif' }}">
-                                    <td class="px-5 py-4 font-semibold text-[#6E402E]">{{ $menu->nama_menu }}</td>
-                                    <td class="px-5 py-4 text-[#6E402E]">{{ $menu->kategori?->nama_kategori ?? '-' }}</td>
-                                    <td class="px-5 py-4 text-[#6E402E]">
-                                        <div>Jual: Rp{{ number_format((float) $menu->harga, 0, ',', '.') }}</div>
-                                        <div class="text-xs text-[#8B7770]">HPP: Rp{{ number_format($hpp, 0, ',', '.') }} · Margin: Rp{{ number_format($margin, 0, ',', '.') }}</div>
+
+                                    <td class="px-4 py-4 font-semibold">
+                                        {{ $menu->nama_menu }}
                                     </td>
-                                    <td class="px-5 py-4">
-                                        <span class="rounded-full px-2.5 py-1 text-xs font-semibold {{ $menu->tersedia ? 'bg-green-100 text-green-700' : 'bg-gray-100 text-gray-600' }}">
+
+                                    <td class="px-4 py-4">
+                                        {{ $menu->kategori?->nama_kategori ?? '-' }}
+                                    </td>
+
+                                    <td class="px-4 py-4">
+                                        <p class="font-semibold">
+                                            Rp{{ number_format((float) $menu->harga, 0, ',', '.') }}
+                                        </p>
+                                        <p class="mt-1 text-[10px] text-[#6E402E]/55">
+                                            HPP: Rp{{ number_format($hpp, 0, ',', '.') }}
+                                            · Margin: Rp{{ number_format($margin, 0, ',', '.') }}
+                                        </p>
+                                    </td>
+
+                                    <td class="px-4 py-4">
+                                        <span class="inline-flex rounded-full px-2.5 py-1 text-[10px] font-semibold
+                                            {{ $menu->tersedia ? 'bg-green-100 text-green-700' : 'bg-gray-100 text-gray-600' }}">
                                             {{ $menu->tersedia ? 'Aktif' : 'Nonaktif' }}
                                         </span>
                                     </td>
-                                    <td class="px-5 py-4 text-[#6E402E]">{{ $menu->recipe?->nama_resep ?? 'Belum dipilih' }}</td>
-                                    <td class="px-5 py-4">
-                                        <div class="flex items-center justify-center gap-3">
-                                            <a href="{{ route('manager.menu.edit', $menu) }}" class="font-semibold text-[#6E402E] hover:underline">Edit</a>
+
+                                    <td class="px-4 py-4">
+                                        {{ $menu->recipe?->nama_resep ?? 'Belum dipilih' }}
+                                    </td>
+
+                                    <td class="px-4 py-4">
+                                        <div class="flex items-center justify-center gap-2">
+                                            <a href="{{ route('manager.menu.edit', $menu) }}"
+                                                class="rounded-lg bg-[#6E402E] px-3 py-2 text-[10px] font-semibold text-white transition hover:bg-[#543020]">
+                                                Edit
+                                            </a>
+
                                             <form method="POST" action="{{ route('manager.menu.toggle', $menu) }}">
                                                 @csrf
                                                 @method('PATCH')
-                                                <button class="font-semibold {{ $menu->tersedia ? 'text-amber-700' : 'text-green-700' }}">
+                                                <button type="submit"
+                                                    class="rounded-lg border px-3 py-2 text-[10px] font-semibold transition
+                                                    {{ $menu->tersedia
+                                                        ? 'border-amber-200 bg-amber-50 text-amber-700 hover:bg-amber-100'
+                                                        : 'border-green-200 bg-green-50 text-green-700 hover:bg-green-100' }}">
                                                     {{ $menu->tersedia ? 'Nonaktifkan' : 'Aktifkan' }}
                                                 </button>
                                             </form>
@@ -131,16 +176,19 @@
                                     </td>
                                 </tr>
                             @empty
-                                <tr><td colspan="6" class="px-5 py-10 text-center text-[#8B7770]">Belum ada menu.</td></tr>
+                                <tr>
+                                    <td colspan="6" class="px-4 py-10 text-center text-xs text-[#6E402E]/50">
+                                        Belum ada menu.
+                                    </td>
+                                </tr>
                             @endforelse
                         </tbody>
                     </table>
                 </div>
-
             </section>
         </main>
-
     </div>
+
     <script>
         const cariMenu = document.getElementById('searchMenu');
         const filterKategori = document.getElementById('filterKategori');
@@ -151,6 +199,7 @@
                 const cocokNama = row.dataset.nama.includes(cariMenu.value.toLowerCase());
                 const cocokKategori = !filterKategori.value || row.dataset.kategori === filterKategori.value;
                 const cocokStatus = !filterStatus.value || row.dataset.status === filterStatus.value;
+
                 row.hidden = !(cocokNama && cocokKategori && cocokStatus);
             });
         }
