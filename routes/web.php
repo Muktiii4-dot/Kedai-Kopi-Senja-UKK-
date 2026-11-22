@@ -29,7 +29,7 @@ Route::post('/logout', [userController::class, 'logout'])
 
 
 
-Route::middleware(['auth', 'role:Kasir'])->prefix('kasir')->name('kasir.')->group(function (): void {
+Route::middleware(['auth', 'role:Kasir'])->group(function (): void {
 // Route kasir untuk input pesanan //
     Route::get('/input-pesanan/kasir', [OrderController::class, 'inputPesanan'])->name('kasir.input-pesanan');
     Route::post('/simpan-pesanan/kasir', [OrderController::class, 'store'])->name('kasir.simpan-pesanan');
@@ -45,7 +45,7 @@ Route::middleware(['auth', 'role:Kasir'])->prefix('kasir')->name('kasir.')->grou
 });
 
 
-Route::middleware(['auth', 'role:Manager'])->prefix('manager')->name('manager.')->group(function (): void {
+Route::middleware(['auth', 'role:Manager'])->group(function (): void {
 // Route manager untuk kelola bahan //
     Route::get('/kelola-bahan/manager', [BahanController::class, 'index'])->name('manager.kelola-bahan');
     Route::get('/tambah-bahan/manager', [BahanController::class, 'create'])->name('manager.tambah-bahan');

@@ -2,6 +2,7 @@
 
 namespace Tests\Feature;
 
+use App\Models\User;
 use App\Models\Categori;
 use App\Models\Ingredient;
 use App\Models\Menu;
@@ -12,6 +13,20 @@ use Tests\TestCase;
 class RecipeMenuFlowTest extends TestCase
 {
     use RefreshDatabase;
+
+    protected function setUp(): void
+    {
+        parent::setUp();
+
+        $manager = User::create([
+            'name' => 'Manager Test',
+            'email' => 'manager@test.com',
+            'password' => 'password123',
+            'role' => 'Manager',
+        ]);
+
+        $this->actingAs($manager);
+    }
 
     public function test_a_recipe_can_be_shared_by_multiple_menus_and_menu_margin_is_calculated(): void
     {
@@ -32,7 +47,9 @@ class RecipeMenuFlowTest extends TestCase
             ->assertDontSee('name="tersedia"');
         $this->get(route('manager.tambah-resep'))
             ->assertOk()
-            ->assertSee('multiple');
+            ->assertSee('Pilih Bahan')
+            ->assertSee('Takaran Setiap Bahan')
+            ->assertSee('tombol-bahan');
 
         foreach (['Kopi Susu', 'Kopi Gula Aren'] as $name) {
             $this->post(route('manager.menu.store'), [

@@ -17,8 +17,7 @@ return Application::configure(basePath: dirname(__DIR__))
             'role' => RoleMiddleware::class,
         ]);
 
-        // Tamu yang membuka halaman terproteksi diarahkan ke login yang sesuai.
-        $middleware->redirectGuestsTo(fn (Request $request) => $request->is('manager/*')
+        $middleware->redirectGuestsTo(fn (Request $request) => $request->is('*/manager', '*/manager/*')
             ? route('login.manager')
             : route('login.kasir'));
     })
