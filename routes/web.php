@@ -12,7 +12,7 @@ Route::get('/', function () {
     return view('welcome');
 });
 
-// Route Login & Logout User //
+// Route Login & Logout Kasir dan Manager //
 Route::get('/login/kasir', [UserController::class, 'showKasirLoginForm'])
     ->name('login.kasir');
 Route::post('/login/kasir', [UserController::class, 'login'])
@@ -28,56 +28,53 @@ Route::post('/logout', [userController::class, 'logout'])
     ->name('logout');
 
 
-// Route kasir //
-Route::controller(OrderController::class)->group(function () {
-    Route::get('/input-pesanan/kasir', 'inputPesanan')->name('kasir.input-pesanan');
-    Route::post('/simpan-pesanan/kasir', 'store')->name('kasir.simpan-pesanan');
-    Route::get('/list-pesanan/kasir', 'listpesanan')->name('kasir.list-pesanan');
-    Route::get('/pesanan/{order}', 'show')->name('kasir.pesanan.show');
-    Route::patch('/pesanan/{order}/status', 'updateStatus')->name('kasir.pesanan.status');
+
+Route::middleware(['auth', 'role:Kasir'])->prefix('kasir')->name('kasir.')->group(function (): void {
+// Route kasir untuk input pesanan //
+    Route::get('/input-pesanan/kasir', [OrderController::class, 'inputPesanan'])->name('kasir.input-pesanan');
+    Route::post('/simpan-pesanan/kasir', [OrderController::class, 'store'])->name('kasir.simpan-pesanan');
+    Route::get('/list-pesanan/kasir', [OrderController::class, 'listpesanan'])->name('kasir.list-pesanan');
+    Route::get('/pesanan/{order}', [OrderController::class, 'show'])->name('kasir.pesanan.show');
+    Route::patch('/pesanan/{order}/status', [OrderController::class, 'updateStatus'])->name('kasir.pesanan.status');
+
+// Route kasir untuk ubah password akun sendiri dan untuk reset password pelanggan //
+    Route::get('/pengaturan', [UserController::class, 'pengaturanKasir'])->name('kasir.pengaturan');
+    Route::post('/pengaturan/password', [UserController::class, 'updatePassword'])->name('kasir.password.update');
+    Route::get('/reset-password-pelanggan', [UserController::class, 'resetPasswordKasir'])->name('kasir.reset-password');
+    Route::post('/reset-password-pelanggan/{customer}', [UserController::class, 'resetCustomerPassword'])->name('kasir.reset-password.customer');
 });
 
-Route::middleware(['auth', 'role:Kasir'])->controller(UserController::class)->group(function () {
-    Route::get('/pengaturan', 'pengaturanKasir')->name('kasir.pengaturan');
-    Route::post('/pengaturan/password', 'updatePassword')->name('kasir.password.update');
-    Route::get('/reset-password-pelanggan', 'resetPasswordKasir')->name('kasir.reset-password');
-    Route::post('/reset-password-pelanggan/{customer}', 'resetCustomerPassword')->name('kasir.reset-password.customer');
-});
 
-// Route manager //
-Route::controller(BahanController::class)->group(function () {
-    Route::get('/kelola-bahan/manager', 'index')->name('manager.kelola-bahan');
-    Route::get('/tambah-bahan/manager', 'create')->name('manager.tambah-bahan');
-    Route::post('/bahan/manager', 'store')->name('manager.bahan.store');
-    Route::get('/edit-bahan/{ingredient}/manager', 'edit')->name('manager.bahan.edit');
-    Route::put('/bahan/{ingredient}/manager', 'update')->name('manager.bahan.update');
-    Route::delete('/bahan/{ingredient}/manager', 'destroy')->name('manager.bahan.destroy');
-});
+Route::middleware(['auth', 'role:Manager'])->prefix('manager')->name('manager.')->group(function (): void {
+// Route manager untuk kelola bahan //
+    Route::get('/kelola-bahan/manager', [BahanController::class, 'index'])->name('manager.kelola-bahan');
+    Route::get('/tambah-bahan/manager', [BahanController::class, 'create'])->name('manager.tambah-bahan');
+    Route::post('/bahan/manager', [BahanController::class, 'store'])->name('manager.bahan.store');
+    Route::get('/edit-bahan/{ingredient}/manager', [BahanController::class, 'edit'])->name('manager.bahan.edit');
+    Route::put('/bahan/{ingredient}/manager', [BahanController::class, 'update'])->name('manager.bahan.update');
+    Route::delete('/bahan/{ingredient}/manager', [BahanController::class, 'destroy'])->name('manager.bahan.destroy');
 
-Route::controller(MenuController::class)->group(function () {
-    Route::get('/kelola-menu/manager', 'index')->name('manager.kelola-menu');
-    Route::get('/tambah-menu/manager', 'create')->name('manager.tambah-menu');
-    Route::post('/menu/manager', 'store')->name('manager.menu.store');
-    Route::get('/edit-menu/{menu}/manager', 'edit')->name('manager.menu.edit');
-    Route::put('/menu/{menu}/manager', 'update')->name('manager.menu.update');
-    Route::patch('/menu/{menu}/status/manager', 'toggle')->name('manager.menu.toggle');
-    Route::delete('/menu/{menu}/manager', 'destroy')->name('manager.menu.destroy');
-});
+// Route manager untuk kelola menu //
+    Route::get('/kelola-menu/manager', [MenuController::class, 'index'])->name('manager.kelola-menu');
+    Route::get('/tambah-menu/manager', [MenuController::class, 'create'])->name('manager.tambah-menu');
+    Route::post('/menu/manager', [MenuController::class, 'store'])->name('manager.menu.store');
+    Route::get('/edit-menu/{menu}/manager', [MenuController::class, 'edit'])->name('manager.menu.edit');
+    Route::put('/menu/{menu}/manager', [MenuController::class, 'update'])->name('manager.menu.update');
+    Route::patch('/menu/{menu}/status/manager', [MenuController::class, 'toggle'])->name('manager.menu.toggle');
+    Route::delete('/menu/{menu}/manager', [MenuController::class, 'destroy'])->name('manager.menu.destroy');
 
-Route::controller(ResepController::class)->group(function () {
-    Route::get('/kelola-resep/manager', 'index')->name('manager.kelola-resep');
-    Route::get('/tambah-resep/manager', 'create')->name('manager.tambah-resep');
-    Route::post('/resep/manager', 'store')->name('manager.resep.store');
-    Route::get('/edit-resep/{recipe}/manager', 'edit')->name('manager.resep.edit');
-    Route::put('/resep/{recipe}/manager', 'update')->name('manager.resep.update');
-    Route::delete('/resep/{recipe}/manager', 'destroy')->name('manager.resep.destroy');
-});
+// Route manager untuk kelola resep //
+    Route::get('/kelola-resep/manager', [ResepController::class, 'index'])->name('manager.kelola-resep');
+    Route::get('/tambah-resep/manager', [ResepController::class, 'create'])->name('manager.tambah-resep');
+    Route::post('/resep/manager', [ResepController::class, 'store'])->name('manager.resep.store');
+    Route::get('/edit-resep/{recipe}/manager', [ResepController::class, 'edit'])->name('manager.resep.edit');
+    Route::put('/resep/{recipe}/manager', [ResepController::class, 'update'])->name('manager.resep.update');
+    Route::delete('/resep/{recipe}/manager', [ResepController::class, 'destroy'])->name('manager.resep.destroy');
 
-Route::controller(LaporanController::class)->group(function () {
-    Route::get('/laporan/manager', 'index')->name('manager.laporan');
-});
+// Route manager untuk laporan //
+    Route::get('/laporan/manager', [LaporanController::class, 'index'])->name('manager.laporan');
 
-Route::middleware(['auth', 'role:Manager'])->controller(UserController::class)->group(function () {
-    Route::get('/pengaturan/manager', 'pengaturanManager')->name('manager.pengaturan');
-    Route::post('/pengaturan/manager/password', 'updatePassword')->name('manager.password.update');
+// Route manager untuk ubah password akun sendiri //
+    Route::get('/pengaturan/manager', [UserController::class, 'pengaturanManager'])->name('manager.pengaturan');
+    Route::post('/pengaturan/manager/password', [UserController::class, 'updatePassword'])->name('manager.password.update');
 });
