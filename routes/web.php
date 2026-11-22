@@ -83,4 +83,14 @@ Route::middleware(['auth', 'role:Manager'])->group(function (): void {
     Route::post('/import/bahan/manager', [ImportController::class, 'bahan'])->name('manager.import.bahan');
     Route::post('/import/menu/manager', [ImportController::class, 'menu'])->name('manager.import.menu');
     Route::post('/import/resep/manager', [ImportController::class, 'resep'])->name('manager.import.resep');
+
+// Pencatatan pembelian dan stok masuk //
+Route::get('/pembelian/manager', [PurchaseController::class, 'index'])->name('manager.pembelian.index');
+Route::get('/pembelian/tambah/manager', [PurchaseController::class, 'create'])->name('manager.pembelian.create');
+Route::post('/pembelian/manager', [PurchaseController::class, 'store'])->name('manager.pembelian.store');
+Route::get('/pembelian/{purchase}/manager', [PurchaseController::class, 'show'])->name('manager.pembelian.show');
+Route::get('/pembelian/{purchase}/edit/manager', [PurchaseController::class, 'edit'])->name('manager.pembelian.edit');
+Route::put('/pembelian/{purchase}/manager', [PurchaseController::class, 'update'])->name('manager.pembelian.update');
+Route::post('/pembelian/{purchase}/terima/manager', [PurchaseController::class, 'receive'])->name('manager.pembelian.receive');
+Route::post('/pembelian/{purchase}/batal/manager', [PurchaseController::class, 'cancel'])->name('manager.pembelian.cancel');
 });
