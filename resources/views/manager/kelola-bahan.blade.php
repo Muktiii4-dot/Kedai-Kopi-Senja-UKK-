@@ -13,12 +13,127 @@
     <x-sidebar-manager />
 
     <main class="flex min-h-screen min-w-0 flex-1 flex-col p-5 sm:p-7 lg:p-8">
+
+        {{-- Notifikasi sukses --}}
+        @if (session('success'))
+            <div class="mb-4 rounded-lg border border-green-200 bg-green-50 px-4 py-3 text-sm text-green-700">
+                {{ session('success') }}
+            </div>
+        @endif
+
+        {{-- Notifikasi error --}}
+        @if (session('error'))
+            <div class="mb-4 rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
+                {{ session('error') }}
+            </div>
+        @endif
+
+        {{-- Hasil sinkronisasi Supplier --}}
+        @if (session('sync_result'))
+            @php
+                $result = session('sync_result');
+            @endphp
+
+            <div class="mb-5 rounded-xl border border-[#DEBBA5] bg-white p-4">
+                <h3 class="mb-3 text-sm font-bold text-[#6E402E]">
+                    Hasil Sinkronisasi Supplier
+                </h3>
+
+                <div class="grid grid-cols-1 gap-3 sm:grid-cols-3">
+                    <div class="rounded-lg bg-green-50 p-3">
+                        <p class="text-xs text-green-700">
+                            Harga diperbarui
+                        </p>
+
+                        <p class="mt-1 text-xl font-bold text-green-800">
+                            {{ $result['updated'] }}
+                        </p>
+                    </div>
+
+                    <div class="rounded-lg bg-yellow-50 p-3">
+                        <p class="text-xs text-yellow-700">
+                            Dilewati
+                        </p>
+
+                        <p class="mt-1 text-xl font-bold text-yellow-800">
+                            {{ $result['skipped'] }}
+                        </p>
+                    </div>
+
+                    <div class="rounded-lg bg-red-50 p-3">
+                        <p class="text-xs text-red-700">
+                            Tidak cocok
+                        </p>
+
+                        <p class="mt-1 text-xl font-bold text-red-800">
+                            {{ count($result['unmatched']) }}
+                        </p>
+                    </div>
+                </div>
+
+                <p class="mt-3 text-xs text-[#6E402E]/70">
+                    Data Supplier diperbarui pada:
+                    {{ $result['supplier_date'] }}
+                </p>
+
+                @if (count($result['unmatched']) > 0)
+                    <div class="mt-4 border-t border-[#DEBBA5]/60 pt-3">
+                        <p class="mb-2 text-xs font-bold text-[#6E402E]">
+                            Bahan yang belum cocok:
+                        </p>
+
+                        <ul class="space-y-1 text-xs text-red-700">
+                            @foreach ($result['unmatched'] as $item)
+                                <li>
+                                    {{ $item['kode'] }} —
+                                    {{ $item['nama'] }}
+                                </li>
+                            @endforeach
+                        </ul>
+                    </div>
+                @endif
+            </div>
+        @endif
+
         <header class="mb-5 flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
             <div>
                 <h1 class="text-xl font-bold tracking-tight">Kelola Bahan</h1>
             </div>
 
             <div class="flex flex-wrap items-center gap-2">
+
+                <form
+                    action="{{ route('manager.supplier.sync') }}"
+                    method="POST"
+                    onsubmit="return confirm('Sinkronkan harga bahan dengan data terbaru dari Supplier?')"
+                >
+                    @csrf
+
+                    <button
+                        type="submit"
+                        class="flex items-center gap-2 rounded-lg bg-[#6E402E] px-3.5 py-2.5 text-[10px] font-semibold text-white transition hover:bg-[#543020]"
+                    >
+                        <svg
+                            xmlns="http://www.w3.org/2000/svg"
+                            width="14"
+                            height="14"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="2"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                        >
+                            <path d="M20 7v5h-5"/>
+                            <path d="M4 17v-5h5"/>
+                            <path d="M5.6 9a7 7 0 0 1 11.5-2L20 12"/>
+                            <path d="M4 12l2.9 5a7 7 0 0 0 11.5-2"/>
+                        </svg>
+
+                        Sinkronkan Harga Supplier
+                    </button>
+                </form>
+
                 <button type="button" onclick="" class="flex item-center gap-2 rounded-lg border border-[#6E402E]/25 bg-white px-3.5 py-2.5 text-[10px] font-semibold text-[#6E402E] transition hover:bg-[#DEBBA5]/30">
                     Catat Stok Masuk
                 </button>
@@ -124,7 +239,7 @@
                                 <td class="px-4 py-3">{{ $ingredient->nama_bahan }}</td>
                                 <td class="px-4 py-3">{{ $ingredient->stok }}</td>
                                 <td class="px-4 py-3">{{ $ingredient->stok_minimum }}</td>
-                                <td class="px-4 py-3">Rp {{ number_format($ingredient->harga_satuan, 0, ',', '.') }}</td>
+                                <td class="px-4 py-3">Rp {{ number_format((float) $ingredient->harga_satuan, 2, ',', '.') }}</td>
                                 <td class="px-4 py-3 text-center">
                                 <div class="flex items-center justify-center gap-2">
                                     <a href="{{ route('manager.bahan.edit', $ingredient->id) }}"

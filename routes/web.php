@@ -8,6 +8,8 @@ use App\Http\Controllers\manager\LaporanController;
 use App\Http\Controllers\manager\MenuController;
 use App\Http\Controllers\manager\ResepController;
 use App\Http\Controllers\manager\ImportController;
+use App\Http\Controllers\manager\PurchaseController;
+use App\Http\Controllers\manager\SupplierPriceSyncController;
 
 Route::get('/', function () {
     return view('welcome');
@@ -93,4 +95,7 @@ Route::get('/pembelian/{purchase}/edit/manager', [PurchaseController::class, 'ed
 Route::put('/pembelian/{purchase}/manager', [PurchaseController::class, 'update'])->name('manager.pembelian.update');
 Route::post('/pembelian/{purchase}/terima/manager', [PurchaseController::class, 'receive'])->name('manager.pembelian.receive');
 Route::post('/pembelian/{purchase}/batal/manager', [PurchaseController::class, 'cancel'])->name('manager.pembelian.cancel');
+
+// Sinkronisasi harga Supplier //
+Route::post('/supplier/sinkronisasi-harga/manager', [SupplierPriceSyncController::class, 'sync'])->name('manager.supplier.sync');
 });

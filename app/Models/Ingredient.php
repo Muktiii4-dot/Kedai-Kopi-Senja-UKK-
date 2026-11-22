@@ -8,6 +8,7 @@ class Ingredient extends Model
 {
     protected $fillable = [
         'nama_bahan',
+        'kode_supplier',
         'satuan_dasar',
         'stok',
         'stok_minimum',
