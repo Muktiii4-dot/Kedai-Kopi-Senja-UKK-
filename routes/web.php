@@ -20,15 +20,15 @@ Route::get('/login/kasir', [UserController::class, 'showKasirLoginForm'])
     ->name('login.kasir');
 Route::post('/login/kasir', [UserController::class, 'login'])
     ->name('login.kasir.submit');
-
+Route::post('/logout/kasir', [UserController::class, 'logoutKasir'])
+    ->name('kasir.logout');
 
 Route::get('/login/manager', [UserController::class, 'showManagerLoginForm'])
     ->name('login.manager');
 Route::post('/login/manager', [UserController::class, 'login'])
     ->name('login.manager.submit');
-
-Route::post('/logout', [userController::class, 'logout'])
-    ->name('logout');
+Route::post('/logout/manager', [UserController::class, 'logoutManager'])
+    ->name('manager.logout');
 
 
 

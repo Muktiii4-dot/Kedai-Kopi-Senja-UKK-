@@ -223,19 +223,25 @@ class UserController extends Controller
             ->with('temporary_password', $temporaryPassword);
     }
 
-    public function logout(Request $request): RedirectResponse
+    public function logoutManager(Request $request): RedirectResponse
     {
-        $role = Auth::user()->role ?? null;
+        return $this->performLogout($request, 'login.manager');
+    }
 
+    public function logoutKasir(Request $request): RedirectResponse
+    {
+        return $this->performLogout($request, 'login.kasir');
+    }
+
+    private function performLogout(
+        Request $request,
+        string $loginRoute
+    ): RedirectResponse {
         Auth::logout();
 
         $request->session()->invalidate();
         $request->session()->regenerateToken();
 
-        return match ($role) {
-            'Manager' => redirect()->route('login.manager'),
-            'Pelanggan' => redirect()->route('login.pelanggan'),
-            default => redirect()->route('login.kasir'),
-        };
+        return redirect()->route($loginRoute);
     }
 }

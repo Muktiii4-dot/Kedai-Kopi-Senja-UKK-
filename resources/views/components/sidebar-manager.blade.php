@@ -71,7 +71,7 @@
             </div>
         </div>
 
-        <form method="POST" action="{{ route('logout') }}">
+        <form method="POST" action="{{ route('manager.logout') }}">
             @csrf
             <button type="submit" title="Keluar"
                 class="p-2 rounded-lg bg-ivory border border-wood hover:bg-wood/40 text-earthy transition">

@@ -55,7 +55,7 @@
                 <p class="text-[11px] text-earthy/65 truncate">{{ auth()->user()->email ?? 'kasir@email.com' }}</p>
             </div>
         </div>
-        <form method="POST" action="{{ route('logout') }}">
+        <form method="POST" action="{{ route('kasir.logout') }}">
             @csrf
             <button type="submit" title="Keluar"
                     class="p-2 rounded-lg bg-ivory border border-wood hover:bg-wood/40 text-earthy transition">
